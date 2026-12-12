@@ -4,98 +4,123 @@ Jaeha Park's personal portfolio, published at **https://parkh37t.github.io/portf
 
 ## What this repo is
 
-Three hand-editable HTML pages plus the assets they load. There is **no build
+Hand-editable HTML pages plus the assets they load. There is **no build
 step**: the files in the repo root are exactly what GitHub Pages serves. Edit
 them, verify, push to `main`, done.
 
 ```
 index.html      메인 포트폴리오 (반응형)
+ax.html         AX 레퍼런스 허브 — AI 에이전트로 만든 결과물 10건
+ax-pl.html      AX 레퍼런스 01 — 본부 손익 및 프로젝트 관리 (화면·프로세스)
 archive.html    프로젝트 아카이브 40건 (2000–2027)
 resume.html     A4 인쇄용 이력서 (2페이지)
-assets/         fonts, images, scripts — filenames are content hashes
-assets/pretendard.css   shared Korean webfont @font-face block
+assets/site.css         shared styles + colour tokens for index / ax / ax-pl
+assets/noto-sans-kr.css Noto Sans KR @font-face (one woff2 per unicode subset)
+assets/pretendard.css   Pretendard @font-face, used by archive and resume
+assets/         fonts, images, scripts
 .nojekyll       tells Pages to serve the tree as-is
 tools/check.mjs the verification harness (npm run check)
 ```
 
-The pages are plain HTML with inline styles. Accent colour is
-`:root{--accent:#1B44FE}` inside each page's `<style>`. Copy lives directly in
-the markup. `archive.html` repeats one block shape per project.
+There are two generations of page:
 
-`{{ ... }}` bindings, `<image-slot>`, and `sc-camel-on-click` attributes are
-handled at runtime by scripts in `assets/`. Leave them alone when editing
-markup; they work. The runtime keeps `class`, `data-*`, `aria-*`, inline
-`<svg>` (markers, `text-anchor`) and `var()` in inline styles intact, so all of
-those are safe to use in new markup.
+- **index.html, ax.html, ax-pl.html** — plain HTML + `assets/site.css`, no
+  runtime, no inline colours. Built from the Figma redesign (below). Copy lives
+  in the markup; layout and components live in `site.css`.
+- **archive.html, resume.html** — the older Claude Design export, unbundled.
+  Inline styles, accent `:root{--accent:#1B44FE}` in each page's `<style>`.
+  `{{ ... }}` bindings, `<image-slot>`, and `sc-camel-on-click` attributes are
+  handled at runtime by scripts in `assets/`; leave them alone when editing
+  markup. The runtime keeps `class`, `data-*`, `aria-*`, inline `<svg>` and
+  `var()` in inline styles intact.
+
+## Design source (Figma)
+
+The current design is the Figma file `8YEkjKO8ZmNOWwRcGXxyUt`, page
+"[NEW] 리디자인 — 현 사이트 개선안" (node `7:160`):
+
+| Figma frame | node | page |
+| --- | --- | --- |
+| 리디자인 — 라이트 모드 1440 | `7:186` | index.html (light) |
+| 리디자인 — 다크 모드 1440 | `25:465` | index.html (dark) |
+| AX 레퍼런스 허브 (라이트) | `23:262` | ax.html |
+| AX 레퍼런스 — 손익 및 프로젝트 관리 (라이트) | `21:262` | ax-pl.html |
+| 컴포넌트 — 리디자인 | `7:161` | case card, AI·AX card |
+
+Only 1440px frames exist; the tablet and phone layouts are ours (breakpoints
+1180 / 1023 / 719 / 559 in `site.css`). Figma asset downloads come from
+`www.figma.com`, which is in this environment's allowed hosts.
+
+Two translation rules learned matching it:
+
+- **Figma's "normal" line height for Noto Sans KR is 1.2**; the browser's is
+  ~1.45. `site.css` writes `line-height:1.2` wherever Figma says normal —
+  `normal` would make every page ~10% taller than the frame.
+- Korean text wraps with `word-break: keep-all` (whole words), where Figma
+  breaks mid-word. A few cards run one line longer than the frame; that is
+  deliberate.
+
+**Content convention:** client and company names are masked — first character
+kept, the rest `○` (기○은행, 와○○, W○○○○); amounts, head counts and ratios in
+screenshots are `●`. Keep new copy and screenshots the same way. (archive.html
+and resume.html predate this and still use full names.)
 
 ## Themes (dark / light)
 
-index.html and archive.html have a dark/light toggle. The design is two inks —
-ink `10,10,10` and paper `244,242,237` — whose roles flip by section: on a
-dark section ink is the ground, on a light one it is the type. So colours are
-written as tokens of the **ink**, never the role:
+Every page except the resume follows a theme. The head script sets
+`html[data-theme]` before first paint: the visitor's stored pick in
+`localStorage.theme`, else the OS preference. index.html has the segmented
+toggle (`[data-set-theme="light|dark"]`); the pick carries to every page.
 
-| write | instead of |
-| --- | --- |
-| `rgb(var(--ink))` / `rgba(var(--ink),.16)` | `#0A0A0A` / `rgba(10,10,10,.16)` |
-| `rgb(var(--paper))` / `rgba(var(--paper),.5)` | `#F4F2ED` / `rgba(244,242,237,.5)` |
-| `rgb(var(--ink2))` | `#55524B` (secondary text on light sections) |
+**Redesigned pages** use seven tokens, defined once in `site.css` from the
+Figma variables, light then dark:
 
-Every `<section data-sec>` carries `data-tone="dark"` or `data-tone="light"`
-(archive puts `data-tone="light"` on `<html>`). A theme swaps the two inks only
-inside sections of the *other* tone — see the `theme tokens` block in each
-page's `<style>`. With no `data-theme` the page renders exactly as originally
-designed (alternating black and paper); the head script always sets one,
-following the OS until the visitor picks, then remembering the pick in
-`localStorage.theme`. The fixed nav sits outside every section, so its colours
-come from `--tL-*`/`--tD-*` via the runtime's `navFg`/`navBg`/`tickFg`.
+| token | light | dark | role |
+| --- | --- | --- | --- |
+| `--ink` | `#0a0a0a` | `#eceae5` | text, rules |
+| `--muted` | `#5e5d58` | `#9d9b95` | secondary text |
+| `--surface` | `#fff` | `#171a20` | cards; text on accent |
+| `--accent` | `#1b44fe` | `#7b93ff` | blue |
+| `--line` | `#d9d6ce` | `#2b2f37` | hairlines, borders |
+| `--paper` | `#f4f2ed` | `#0f1115` | page ground |
+| `--tint` | `#eef1ff` | `#131a30` | blue-tinted sections |
 
-`#8A877F` (muted), `#1B44FE` (accent, lifted to `#4D73FF` in dark), and the
-white logo pills stay literal — they read on both grounds. resume.html is a
-print document and is not themed.
+The whole page swaps; there are no per-section tones. Write colours only as
+`var(--token)`. Every `<section data-sec>` needs its own background (paper,
+tint or surface) — the check measures it.
 
-`npm run check` fails on a literal ink/paper value in a themed page and loads
-each themed page in both themes, failing if any section ground stays the
-wrong tone — the two ways a new section breaks the toggle.
+**archive.html** keeps the older two-ink model: ink `10,10,10` and paper
+`244,242,237` whose roles flip by section via `data-tone`, written as
+`rgb(var(--ink))`, `rgba(var(--paper),.5)`, `rgb(var(--ink2))`. See its
+`theme tokens` style block before touching colours there.
+
+`npm run check` fails on a literal colour in a redesigned page's styles (or a
+literal ink/paper value in archive), and loads each themed page in both themes,
+failing if any section ground is the wrong tone.
 
 ## Visuals and how to maintain them
 
-- **WORK timeline** (`figure.wt`) — bars are positioned by month on a 33-month
-  axis, 2025.01–2027.09: `left = months since 2025.01 / 33`,
-  `width = months inclusive / 33`. The `×4` band marks the peak-overlap window,
-  also computed from the dates. Adding a project means recomputing those, the
-  peak, and the axis if it extends past 2027.09; keep it in step with the list
-  below it, which is the text version of the same data.
-- **AX pipeline** (`figure.axd`, AI section) — inline SVG, shown ≥1024px; below
-  that the `.ax-narrow` cards carry the same content. Source: the WYLIE AX deck,
-  slides 32–34.
-- **CAREER nested scope** (`figure.xp`) — each role nests the one before it;
-  pure HTML/CSS, so text stays real size on phones.
-- **SYSTEM flow** (`div.of`) — the seven stages split at WIN (수주 · 계약) into
-  before and after the contract; stacks vertically under 900px.
-
-All four use the ink tokens and `--accent`, so they follow the theme.
-
-- **Section plates** (`div.plate`) — one 21:9 image under the heading of WORK,
-  SYSTEM, AI and CAREER, always in the same slot (heading → plate → content).
-  Files are `assets/plate-<section>-2000.webp` and `-1000.webp`, served through
-  `srcset`, lazy-loaded, `alt=""` because they are mood rather than content.
-  They are one series from Higgsfield (gpt_image_2_5, high, 2k): monochrome
-  architecture with a single cobalt-blue line, no text, logos or people — keep
-  any replacement in that direction or the set stops reading as one. Phones
-  crop them to 2:1. Higgsfield serves results from
-  `d8j0ntlcm91z4.cloudfront.net`; if that host is not in the environment's
-  allowed domains, ask the user to attach the files instead.
+- **Portrait** (`assets/portrait-800.webp`) — 800×533 WebP *with alpha*: the
+  dissolve fades to transparent, so the same file works on both grounds. Keep
+  the alpha if it is ever replaced.
+- **Hero pipeline card** (`.pipe`) and **P&L mock** (`.mock`, a stand-in
+  dashboard with no real numbers) are pure HTML/CSS on the tokens.
+- **AX screenshots** — `assets/ax-*-1568.webp` and `-800.webp`, from Figma,
+  served through `srcset`, lazy-loaded. Same 2.1:1 ratio everywhere
+  (1568×744). `ax-pl-cost` is used twice: hub card 01 and screen 1 of ax-pl.
+- **Theme icons** are inline SVG with `currentColor`, so the active state
+  colours them.
 
 ## Working on it
 
 **Always run `npm run check` before pushing.** It serves the site under
 `/portfolio/` the way Pages does, loads every page in Chromium (themed pages in
-both themes), and fails on broken references, script errors, undecoded images,
-dropped webfonts, missing head tags, dead links, theme breakage, mobile
-overflow, and page-weight blowups. It writes
-screenshots to `.check/` — read those to judge how a design change actually
-looks, since the harness only decides whether the page is broken.
+both themes, every page but the resume at 390px too), and fails on broken
+references, orphaned assets, script errors, undecoded images, dropped webfonts,
+missing head tags, dead links, theme breakage, mobile overflow, and page-weight
+blowups. It writes screenshots to `.check/` — read those to judge how a design
+change actually looks, since the harness only decides whether the page is
+broken.
 
 A SessionStart hook installs its one dependency (playwright) in web sessions.
 
@@ -104,7 +129,8 @@ npm run check     # verify — do this before every push
 npm run serve     # http://localhost:8000 for a manual look
 ```
 
-`file://` does not work: the runtime scripts need a real origin.
+`file://` does not work for archive/resume: the runtime scripts need a real
+origin.
 
 ## Rules that matter here
 
@@ -115,16 +141,18 @@ of them, but knowing why saves a cycle:
   `/portfolio/`, so a root-relative `/assets/…` points outside the site and
   404s in production while working fine locally.
 - **`url()` in CSS resolves against the stylesheet, not the page.** Font paths
-  in `assets/pretendard.css` are bare filenames because the file sits in
-  `assets/`. Moving CSS between directories silently drops every webfont — the
-  page still renders, in fallback type.
+  in `assets/noto-sans-kr.css` and `assets/pretendard.css` are bare filenames
+  because the files sit in `assets/`. Moving CSS between directories silently
+  drops every webfont — the page still renders, in fallback type.
 - **Never inline large payloads into the HTML.** This site began as a
   self-extracting export with every font base64'd inline; `index.html` was
   11.9MB and nothing could be cached. Images and fonts belong in `assets/` as
   their own files.
-- **Resize photographs before adding them.** Roughly twice their largest
-  painted size, saved as WebP. The original hero shipped at 3600×2400 to fill a
-  470px box.
+- **Resize images before adding them.** Roughly twice their largest painted
+  size, saved as WebP. The original hero shipped at 3600×2400 to fill a 470px
+  box.
+- **Every file in `assets/` must be referenced** — the check fails on orphans,
+  so delete what a change stops using (it stays in git history).
 - **`og:` URLs must stay absolute** (`https://parkh37t.github.io/portfolio/…`);
   everything else relative.
 - **Do not delete `.nojekyll`.** Without it Pages runs the tree through Jekyll.
@@ -158,10 +186,12 @@ renaming branches, and similar have to be done by the user in the GitHub UI.
 
 The site started as a Claude Design export and was unbundled into static files;
 `src/*.dc.html` and the conversion script were removed once Claude Design was
-retired, so the served HTML is now the only source. Recover them if ever needed:
+retired. index.html was then rebuilt from the Figma redesign. Recover earlier
+states if ever needed:
 
 ```sh
-git show 79bd489:'src/Park Jaeha Portfolio.dc.html'   # design source
+git show 3994768:index.html                           # last pre-Figma index (timeline, AX SVG, plates)
+git show 79bd489:'src/Park Jaeha Portfolio.dc.html'   # original design source
 git show 32c04cf:tools/unbundle.mjs                   # the converter
 ```
 

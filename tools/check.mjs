@@ -11,9 +11,10 @@
 //            file in assets/ is reachable from somewhere. CSS url() resolves
 //            against the stylesheet's own directory, not the document's, which
 //            is the trap that breaks fonts when CSS moves between them.
-//   runtime  each page loaded in Chromium: no script errors, no failed
-//            requests, images decoded, webfonts actually applied, head tags
-//            present, and no horizontal overflow on a phone viewport.
+//   runtime  each page loaded in Chromium (themed pages in both themes): no
+//            script errors, no failed requests, images decoded, webfonts
+//            actually applied, head tags present, every section ground in the
+//            theme's tone, and no horizontal overflow on a phone viewport.
 //
 // Screenshots land in .check/ (untracked) — look at them to judge the design;
 // this script only judges whether the page is broken.
@@ -27,9 +28,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PAGES = ['index.html', 'archive.html', 'resume.html'];
-// Pages with the dark/light toggle. Each is loaded in both themes.
-const THEMED = ['index.html', 'archive.html'];
+const PAGES = ['index.html', 'ax.html', 'ax-pl.html', 'archive.html', 'resume.html'];
+// Pages that follow the dark/light theme. Each is loaded in both themes.
+const THEMED = ['index.html', 'ax.html', 'ax-pl.html', 'archive.html'];
+// The webfont each page must actually render in. The redesigned pages share
+// assets/site.css and Noto Sans KR; archive and resume still use Pretendard.
+const FONT = { 'archive.html': 'Pretendard', 'resume.html': 'Pretendard' };
+const fontFor = (page) => FONT[page] || 'Noto Sans KR';
+// The resume is an A4 print document, not a phone layout.
+const PHONE = PAGES.filter((p) => p !== 'resume.html');
 const THEMES = ['dark', 'light'];
 const MOUNT = '/portfolio/';
 const PORT = 8123;
@@ -124,15 +131,26 @@ function staticPass() {
     fail('.nojekyll', 'missing — Pages would run the tree through Jekyll and drop files');
   }
 
-  // The themed pages draw in two inks through tokens, so a theme can swap them
-  // per section. A literal ink or paper value cannot be swapped: it renders
-  // right in one theme and as dark-on-dark or light-on-light in the other.
-  // (The resume is print-only and keeps literals on purpose.)
+  // Themed pages draw every colour through tokens, so a theme can swap them.
+  // A literal colour cannot be swapped: it renders right in one theme and as
+  // dark-on-dark or light-on-light in the other. (The resume is print-only and
+  // keeps literals on purpose.)
   for (const page of THEMED) {
     const text = fs.readFileSync(path.join(ROOT, page), 'utf8');
-    const literals = text.match(/#0A0A0A\b|#F4F2ED\b|#55524B\b|rgba\(10,10,10,|rgba\(244,242,237,/gi) || [];
-    if (literals.length) {
-      fail(page, `${literals.length} literal ink/paper colour(s) (${[...new Set(literals)].join(', ')}) — use rgb(var(--ink)), rgb(var(--paper)), rgba(var(--ink),a), rgba(var(--paper),a), rgb(var(--ink2))`);
+    if (text.includes('assets/site.css')) {
+      // Redesigned pages: the seven tokens live in assets/site.css and are the
+      // only colours. Any hex or rgb() in the page's own styles bypasses them.
+      const styles = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"/g)].map((m) => m[1] || m[2]).join('\n');
+      const literals = styles.match(/#[0-9a-f]{3,8}\b|rgba?\(\s*\d/gi) || [];
+      if (literals.length) {
+        fail(page, `${literals.length} literal colour(s) in page styles (${[...new Set(literals)].join(', ')}) — use var(--ink), var(--muted), var(--surface), var(--accent), var(--line), var(--paper), var(--tint) from assets/site.css`);
+      }
+    } else {
+      // archive.html: two inks whose roles flip per section (data-tone).
+      const literals = text.match(/#0A0A0A\b|#F4F2ED\b|#55524B\b|rgba\(10,10,10,|rgba\(244,242,237,/gi) || [];
+      if (literals.length) {
+        fail(page, `${literals.length} literal ink/paper colour(s) (${[...new Set(literals)].join(', ')}) — use rgb(var(--ink)), rgb(var(--paper)), rgba(var(--ink),a), rgba(var(--paper),a), rgb(var(--ink2))`);
+      }
     }
   }
 }
@@ -237,7 +255,7 @@ async function runtimePass(browser, server) {
     // resolved against the wrong directory — and the page falls back to system
     // type while still looking superficially fine.
     if (seen.fontsLoaded === 0) fail(label, 'no webfonts loaded — check url() paths in assets/*.css');
-    if (!/Pretendard/.test(seen.bodyFont)) fail(label, `body is not using Pretendard (got ${seen.bodyFont})`);
+    if (!seen.bodyFont.includes(fontFor(page))) fail(label, `body is not using ${fontFor(page)} (got ${seen.bodyFont})`);
 
     for (const href of new Set(seen.links)) {
       if (/^(https?:|mailto:|tel:|#)/.test(href) || !href) continue;
@@ -254,13 +272,16 @@ async function runtimePass(browser, server) {
 
   // Phone width, where a fixed-width element would push the whole page sideways.
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  const tab = await ctx.newPage();
-  await tab.goto(`http://localhost:${PORT}${MOUNT}`, { waitUntil: 'networkidle', timeout: 60_000 });
-  await tab.waitForTimeout(2000);
-  const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  await tab.screenshot({ path: path.join(SHOTS, 'index-mobile.png') });
-  if (overflow > 0) fail('index.html @390px', `${overflow}px of horizontal overflow`);
-  else notes.push('index.html @390px: no horizontal overflow');
+  for (const page of PHONE) {
+    const tab = await ctx.newPage();
+    await tab.goto(`http://localhost:${PORT}${MOUNT}${page === 'index.html' ? '' : page}`, { waitUntil: 'networkidle', timeout: 60_000 });
+    await tab.waitForTimeout(1500);
+    const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    await tab.screenshot({ path: path.join(SHOTS, page.replace('.html', '-mobile.png')), fullPage: true });
+    if (overflow > 0) fail(`${page} @390px`, `${overflow}px of horizontal overflow`);
+    await tab.close();
+  }
+  notes.push(`@390px: checked ${PHONE.join(', ')} for horizontal overflow`);
   await ctx.close();
 }
 

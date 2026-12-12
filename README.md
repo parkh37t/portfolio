@@ -9,39 +9,46 @@ Digital Business & Delivery Leader. Personal portfolio site.
 | Path | What it is |
 | --- | --- |
 | `index.html` | 메인 포트폴리오 (PC / Tablet / Mobile 반응형) |
+| `ax.html` | AX 레퍼런스 허브 — AI 에이전트로 만든 결과물 10건 |
+| `ax-pl.html` | AX 레퍼런스 01 — 본부 손익 및 프로젝트 관리 화면·프로세스 |
 | `archive.html` | 프로젝트 아카이브 40건 (2000–2027) |
 | `resume.html` | A4 인쇄용 이력서 (브라우저에서 인쇄 → PDF 저장, 2페이지) |
-| `assets/` | 폰트 · 이미지 · 스크립트. 파일명은 내용 해시라 셋 다 같은 파일을 공유한다 |
+| `assets/site.css` | index · ax · ax-pl 공용 스타일과 색 토큰 (Figma 시안 기준) |
+| `assets/` | 폰트 · 이미지 · 스크립트. 페이지들이 같은 파일을 공유한다 |
 | `.nojekyll` | Pages가 Jekyll을 거치지 않고 트리를 그대로 서빙하게 한다 |
 
 ## Editing
 
-세 HTML 파일이 소스 그 자체다. 빌드 단계도, 별도 원본도 없다 — 파일을 고치고
+HTML 파일이 소스 그 자체다. 빌드 단계도, 별도 원본도 없다 — 파일을 고치고
 커밋해서 `main`에 푸시하면 GitHub Pages가 1~2분 안에 재배포한다.
 
-인라인 스타일이 붙은 평범한 HTML이라 대부분의 수정은 해당 위치를 찾아 고치면 된다:
+`index.html` · `ax.html` · `ax-pl.html`은 Figma 리디자인 시안
+(`8YEkjKO8ZmNOWwRcGXxyUt`, "[NEW] 리디자인 — 현 사이트 개선안")을 옮긴
+평범한 HTML이고, 모양은 전부 `assets/site.css`에 있다:
 
-- **강조색** — 각 파일 `<style>` 안의 `:root{--accent:#1B44FE}`
+- **색** — `site.css` 맨 위의 토큰 7개 (`--ink` `--muted` `--surface` `--accent`
+  `--line` `--paper` `--tint`). 라이트 값 다음에 다크 값이 있다
 - **본문 · 제목** — 마크업에 그대로 들어 있다
-- **아카이브 항목** — `archive.html`에서 같은 모양의 블록이 반복된다
+- **고객사명** — 첫 글자만 남기고 `○`로 가린다 (기○은행, 와○○)
 - **`<title>` · description · OG 태그** — 각 파일 `<head>` 상단
 
-`{{ ... }}` 바인딩, `<image-slot>`, `sc-camel-on-click` 같은 속성은
-`assets/`에 있는 런타임 스크립트가 처리한다. 마크업만 고칠 때는 신경 쓸 필요 없다.
+`archive.html` · `resume.html`은 예전 익스포트 구조 그대로다. 인라인 스타일과
+`{{ ... }}` 바인딩, `<image-slot>` 같은 속성을 `assets/`의 런타임 스크립트가
+처리한다. 아카이브 항목은 같은 모양의 블록이 반복된다.
 
 ### 다크 · 라이트 모드
 
-`index.html`과 `archive.html`에는 다크/라이트 토글이 있다. 처음엔 방문자의 OS
-설정을 따르고, 한 번 고르면 그 선택을 기억한다. 색은 `#0A0A0A` 같은 값을 직접
-쓰지 않고 `rgb(var(--ink))`, `rgba(var(--paper),.5)` 같은 토큰으로 쓴다 —
-직접 쓰면 한쪽 테마에서 글자가 배경에 묻힌다. 섹션마다 `data-tone`이 붙어
-있어야 하고, 규칙과 이유는 `CLAUDE.md`의 Themes 절에 있다. `npm run check`가
-두 테마를 모두 열어 어긋난 곳을 잡아낸다.
+이력서를 뺀 모든 페이지가 다크/라이트 테마를 따른다. 처음엔 방문자의 OS
+설정을 따르고, `index.html` 상단 토글로 한 번 고르면 그 선택을 모든 페이지에서
+기억한다. 색은 `#1b44fe` 같은 값을 직접 쓰지 않고 `var(--accent)` 같은 토큰으로
+쓴다 — 직접 쓰면 한쪽 테마에서 글자가 배경에 묻힌다. 아카이브는 예전 방식
+(`rgb(var(--ink))` 토큰과 섹션별 `data-tone`)을 쓰며, 규칙과 이유는 `CLAUDE.md`의
+Themes 절에 있다. `npm run check`가 두 테마를 모두 열어 어긋난 곳을 잡아낸다.
 
 ### 확인하기
 
 푸시 전에 `npm run check`를 돌린다. GitHub Pages와 같은 `/portfolio/` 경로로
-사이트를 띄워 세 페이지를 실제 브라우저에서(테마가 있는 페이지는 다크·라이트
+사이트를 띄워 모든 페이지를 실제 브라우저에서(테마가 있는 페이지는 다크·라이트
 둘 다) 열고, 깨진 참조 · 스크립트 에러 · 로드 실패한 이미지 · 누락된 웹폰트 ·
 빠진 head 태그 · 죽은 링크 · 테마 깨짐 · 모바일 가로 넘침 · 페이지 용량 초과를
 잡아낸다. 스크린샷은 `.check/`에 남으므로 디자인
@@ -53,15 +60,16 @@ npm run check     # 푸시 전 검증
 npm run serve     # http://localhost:8000 에서 직접 보기
 ```
 
-`file://`로 열면 런타임 스크립트가 동작하지 않으니 반드시 서버로 띄운다.
+`file://`로 열면 아카이브·이력서의 런타임 스크립트가 동작하지 않으니 서버로 띄운다.
 사이트 자체에는 빌드도 의존성도 없다 — `package.json`은 검증 도구 전용이다.
 
 ### 이미지를 바꿀 때
 
 `assets/`에 넣고 HTML에서 참조하면 된다. 파일명 해시는 규칙이 아니라 과거
-빌드의 흔적이니 `hero.webp` 같은 평범한 이름을 써도 무방하다. 사진은 실제
-표시 크기의 2배 정도로 줄이고 WebP로 저장하는 편이 좋다 — 원본 그대로 넣으면
-페이지가 다시 무거워진다.
+빌드의 흔적이니 `portrait-800.webp` 같은 평범한 이름을 쓴다. 사진은 실제
+표시 크기의 2배 정도로 줄이고 WebP로 저장한다 — 원본 그대로 넣으면 페이지가
+다시 무거워진다. 더 이상 쓰지 않는 파일은 지운다(`npm run check`가 아무도
+참조하지 않는 파일을 잡아낸다). 화면 캡처 속 금액·인원은 `●`로 가린다.
 
 ## History
 
@@ -79,12 +87,14 @@ npm run serve     # http://localhost:8000 에서 직접 보기
 | 첫 로딩 (index, 캐시 없음) | ~12 MB | ~138 KB |
 
 폰트는 `unicode-range`가 선언돼 있어 방문자가 실제로 쓰는 서브셋만 내려받고,
-`assets/pretendard.css`로 분리돼 세 페이지가 한 번 받은 것을 재사용한다.
+`assets/noto-sans-kr.css`(메인 · AX 페이지)와 `assets/pretendard.css`(아카이브 ·
+이력서)로 분리돼 페이지끼리 한 번 받은 것을 재사용한다.
 
 Claude Design 원본(`*.dc.html`)과 이를 정적 HTML로 변환하던 빌드 스크립트는 더
 쓰지 않기로 해서 제거했다. 필요하면 히스토리에서 꺼낼 수 있다:
 
 ```sh
+git show 3994768:index.html > old-index.html # Figma 개편 직전의 메인 페이지
 git show 79bd489 --stat                      # 최초 익스포트 임포트
 git show 79bd489:'src/Park Jaeha Portfolio.dc.html' > portfolio.dc.html
 git show 32c04cf:tools/unbundle.mjs > unbundle.mjs   # 변환 스크립트
