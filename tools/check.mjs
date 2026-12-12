@@ -31,9 +31,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = ['index.html', 'ax.html', 'ax-pl.html', 'archive.html', 'resume.html'];
 // Pages that follow the dark/light theme. Each is loaded in both themes.
 const THEMED = ['index.html', 'ax.html', 'ax-pl.html', 'archive.html'];
-// The webfont each page must actually render in. The redesigned pages share
-// assets/site.css and Noto Sans KR; archive and resume still use Pretendard.
-const FONT = { 'archive.html': 'Pretendard', 'resume.html': 'Pretendard' };
+// The webfont each page must actually render in. Pages on assets/site.css use
+// Noto Sans KR; the resume (an older export) still uses Pretendard.
+const FONT = { 'resume.html': 'Pretendard' };
 const fontFor = (page) => FONT[page] || 'Noto Sans KR';
 // The resume is an A4 print document, not a phone layout.
 const PHONE = PAGES.filter((p) => p !== 'resume.html');
@@ -137,20 +137,16 @@ function staticPass() {
   // keeps literals on purpose.)
   for (const page of THEMED) {
     const text = fs.readFileSync(path.join(ROOT, page), 'utf8');
-    if (text.includes('assets/site.css')) {
-      // Redesigned pages: the seven tokens live in assets/site.css and are the
-      // only colours. Any hex or rgb() in the page's own styles bypasses them.
-      const styles = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"/g)].map((m) => m[1] || m[2]).join('\n');
-      const literals = styles.match(/#[0-9a-f]{3,8}\b|rgba?\(\s*\d/gi) || [];
-      if (literals.length) {
-        fail(page, `${literals.length} literal colour(s) in page styles (${[...new Set(literals)].join(', ')}) — use var(--ink), var(--muted), var(--surface), var(--accent), var(--line), var(--paper), var(--tint) from assets/site.css`);
-      }
-    } else {
-      // archive.html: two inks whose roles flip per section (data-tone).
-      const literals = text.match(/#0A0A0A\b|#F4F2ED\b|#55524B\b|rgba\(10,10,10,|rgba\(244,242,237,/gi) || [];
-      if (literals.length) {
-        fail(page, `${literals.length} literal ink/paper colour(s) (${[...new Set(literals)].join(', ')}) — use rgb(var(--ink)), rgb(var(--paper)), rgba(var(--ink),a), rgba(var(--paper),a), rgb(var(--ink2))`);
-      }
+    if (!text.includes('assets/site.css')) {
+      fail(page, 'themed page does not load assets/site.css, where the theme tokens live');
+      continue;
+    }
+    // The seven tokens in assets/site.css are the only colours. Any hex or
+    // rgb() in the page's own styles bypasses them.
+    const styles = [...text.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|style="([^"]*)"/g)].map((m) => m[1] || m[2]).join('\n');
+    const literals = styles.match(/#[0-9a-f]{3,8}\b|rgba?\(\s*\d/gi) || [];
+    if (literals.length) {
+      fail(page, `${literals.length} literal colour(s) in page styles (${[...new Set(literals)].join(', ')}) — use var(--ink), var(--muted), var(--surface), var(--accent), var(--line), var(--paper), var(--tint) from assets/site.css`);
     }
   }
 }
@@ -279,9 +275,26 @@ async function runtimePass(browser, server) {
     const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     await tab.screenshot({ path: path.join(SHOTS, page.replace('.html', '-mobile.png')), fullPage: true });
     if (overflow > 0) fail(`${page} @390px`, `${overflow}px of horizontal overflow`);
+
+    // Back to top (assets/site.js): hidden at the top, shown once scrolled,
+    // and a tap brings the page home.
+    const top = await tab.evaluate(async () => {
+      const b = document.querySelector('.totop');
+      if (!b) return { missing: true };
+      const shown = () => getComputedStyle(b).visibility === 'visible';
+      document.documentElement.style.scrollBehavior = 'auto';
+      const atTop = shown();
+      scrollTo(0, 1600); await new Promise((r) => setTimeout(r, 400));
+      const scrolled = shown();
+      document.documentElement.style.scrollBehavior = '';
+      b.click(); await new Promise((r) => setTimeout(r, 1500));
+      return { atTop, scrolled, after: Math.round(scrollY) };
+    });
+    if (top.missing) fail(`${page} @390px`, 'no back-to-top button — is assets/site.js loaded?');
+    else if (top.atTop || !top.scrolled || top.after > 4) fail(`${page} @390px`, `back-to-top broken: visible at top ${top.atTop}, visible after scrolling ${top.scrolled}, scrollY after tap ${top.after}`);
     await tab.close();
   }
-  notes.push(`@390px: checked ${PHONE.join(', ')} for horizontal overflow`);
+  notes.push(`@390px: ${PHONE.join(', ')} — no horizontal overflow, back-to-top works`);
   await ctx.close();
 }
 

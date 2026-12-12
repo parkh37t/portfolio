@@ -14,9 +14,10 @@ ax.html         AX 레퍼런스 허브 — AI 에이전트로 만든 결과물 1
 ax-pl.html      AX 레퍼런스 01 — 본부 손익 및 프로젝트 관리 (화면·프로세스)
 archive.html    프로젝트 아카이브 40건 (2000–2027)
 resume.html     A4 인쇄용 이력서 (2페이지)
-assets/site.css         shared styles + colour tokens for index / ax / ax-pl
+assets/site.css         shared styles + colour tokens for every page but the resume
+assets/site.js          shared behaviour (back-to-top button), loaded with defer
 assets/noto-sans-kr.css Noto Sans KR @font-face (one woff2 per unicode subset)
-assets/pretendard.css   Pretendard @font-face, used by archive and resume
+assets/pretendard.css   Pretendard @font-face, used by the resume
 assets/         fonts, images, scripts
 .nojekyll       tells Pages to serve the tree as-is
 tools/check.mjs the verification harness (npm run check)
@@ -24,11 +25,14 @@ tools/check.mjs the verification harness (npm run check)
 
 There are two generations of page:
 
-- **index.html, ax.html, ax-pl.html** — plain HTML + `assets/site.css`, no
-  runtime, no inline colours. Built from the Figma redesign (below). Copy lives
-  in the markup; layout and components live in `site.css`.
-- **archive.html, resume.html** — the older Claude Design export, unbundled.
-  Inline styles, accent `:root{--accent:#1B44FE}` in each page's `<style>`.
+- **index.html, ax.html, ax-pl.html, archive.html** — plain HTML +
+  `assets/site.css` + `assets/site.js`, no runtime, no inline colours. Built
+  from the Figma redesign (below); the archive has no frame of its own and
+  reuses the AX pages' parts (bar, tint intro, `.area` headers) plus a
+  `table.ledger`. Copy lives in the markup; layout and components live in
+  `site.css`.
+- **resume.html** — the older Claude Design export, unbundled. Print-only A4,
+  Pretendard, inline styles, accent `:root{--accent:#1B44FE}` in its `<style>`.
   `{{ ... }}` bindings, `<image-slot>`, and `sc-camel-on-click` attributes are
   handled at runtime by scripts in `assets/`; leave them alone when editing
   markup. The runtime keeps `class`, `data-*`, `aria-*`, inline `<svg>` and
@@ -60,17 +64,21 @@ Two translation rules learned matching it:
   breaks mid-word. A few cards run one line longer than the frame; that is
   deliberate.
 
-**Content convention:** client and company names are masked — first character
-kept, the rest `○` (기○은행, 와○○, W○○○○); amounts, head counts and ratios in
-screenshots are `●`. Keep new copy and screenshots the same way. (archive.html
-and resume.html predate this and still use full names.)
+**Content convention:** client and company names are masked — the brand's
+first character kept, the rest `○`, generic words left as they are (기○은행,
+메○○화재, D○손해보험, K○, 롯○면세점, L○ C○○); the current employer is 와○○ /
+W○○○○. Former employers (대림, 아이온커뮤니케이션즈, 인디게이트·지지피) stay
+unmasked, as in the main page's career list. Amounts, head counts and ratios in
+screenshots are `●`. Keep new copy and screenshots the same way. (resume.html
+predates this and still uses full names; it is the document sent on request.)
 
 ## Themes (dark / light)
 
 Every page except the resume follows a theme. The head script sets
 `html[data-theme]` before first paint: the visitor's stored pick in
-`localStorage.theme`, else the OS preference. index.html has the segmented
-toggle (`[data-set-theme="light|dark"]`); the pick carries to every page.
+`localStorage.theme`, else the OS preference. index.html (nav) and
+archive.html (bar) have the segmented toggle (`[data-set-theme="light|dark"]`);
+the pick carries to every page.
 
 **Redesigned pages** use seven tokens, defined once in `site.css` from the
 Figma variables, light then dark:
@@ -89,14 +97,9 @@ The whole page swaps; there are no per-section tones. Write colours only as
 `var(--token)`. Every `<section data-sec>` needs its own background (paper,
 tint or surface) — the check measures it.
 
-**archive.html** keeps the older two-ink model: ink `10,10,10` and paper
-`244,242,237` whose roles flip by section via `data-tone`, written as
-`rgb(var(--ink))`, `rgba(var(--paper),.5)`, `rgb(var(--ink2))`. See its
-`theme tokens` style block before touching colours there.
-
-`npm run check` fails on a literal colour in a redesigned page's styles (or a
-literal ink/paper value in archive), and loads each themed page in both themes,
-failing if any section ground is the wrong tone.
+`npm run check` fails on a literal colour in a themed page's own styles, and
+loads each themed page in both themes, failing if any section ground is the
+wrong tone.
 
 ## Visuals and how to maintain them
 
@@ -110,6 +113,11 @@ failing if any section ground is the wrong tone.
   (1568×744). `ax-pl-cost` is used twice: hub card 01 and screen 1 of ax-pl.
 - **Theme icons** are inline SVG with `currentColor`, so the active state
   colours them.
+- **Back to top** — `assets/site.js` injects `button.totop` (styled in
+  `site.css`) into every page that loads it: it appears after ~¾ of a screen
+  of scrolling, smooth-scrolls home (instant under reduced motion), then puts
+  focus on the first link at the top. A new page gets it by adding
+  `<script src="assets/site.js" defer></script>`.
 
 ## Working on it
 
@@ -117,8 +125,8 @@ failing if any section ground is the wrong tone.
 `/portfolio/` the way Pages does, loads every page in Chromium (themed pages in
 both themes, every page but the resume at 390px too), and fails on broken
 references, orphaned assets, script errors, undecoded images, dropped webfonts,
-missing head tags, dead links, theme breakage, mobile overflow, and page-weight
-blowups. It writes screenshots to `.check/` — read those to judge how a design
+missing head tags, dead links, theme breakage, mobile overflow, a broken
+back-to-top button, and page-weight blowups. It writes screenshots to `.check/` — read those to judge how a design
 change actually looks, since the harness only decides whether the page is
 broken.
 

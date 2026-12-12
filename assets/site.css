@@ -311,6 +311,28 @@ html[data-theme="dark"] .theme [data-set-theme="dark"]{background:var(--accent);
 .screen__shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:1200/569;background:var(--surface)}
 .screen__shot img{width:100%;height:100%;object-fit:cover}
 
+/* archive.html: bar end (label + theme toggle) and the project ledger */
+.bar__end{display:flex;align-items:center;gap:16px}
+.era .wrap{gap:24px}
+.ledger{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);line-height:1.2}
+.ledger th,.ledger td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:baseline}
+.ledger th:last-child,.ledger td:last-child{padding-right:0}
+.ledger thead th{padding-top:14px;padding-bottom:14px;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--muted)}
+.ledger__no{width:48px;font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.ledger__title{font-size:16px;font-weight:700;line-height:1.45}
+.ledger__title .tag{margin-left:6px;vertical-align:2px}
+.ledger__when{width:170px;font-size:14px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger__role{width:210px;font-size:14px;color:var(--muted);line-height:1.5}
+.ledger__client{width:200px;font-size:14px;line-height:1.5}
+
+/* back-to-top (button injected by assets/site.js) */
+.totop{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s,background-color .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.totop.is-visible{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.totop svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+@media print{.totop{display:none}}
+
 /* ── responsive ─────────────────────────────────────────────────────────── */
 @media (max-width:1400px){
   .sec .wrap{gap:40px}
@@ -323,6 +345,9 @@ html[data-theme="dark"] .theme [data-set-theme="dark"]{background:var(--accent);
   .cover{flex:none;width:240px;max-width:100%}
 }
 @media (max-width:1180px){
+  .ledger__when{width:150px}
+  .ledger__role{width:160px}
+  .ledger__client{width:150px}
   .hero .wrap{gap:48px}
   .hero__side{flex-basis:420px}
   .nav__links{gap:24px}
@@ -331,6 +356,15 @@ html[data-theme="dark"] .theme [data-set-theme="dark"]{background:var(--accent);
   .proof__list>div:nth-child(n+4){border-top:1px solid var(--line)}
 }
 @media (max-width:1023px){
+  .ledger,.ledger tbody{display:block}
+  .ledger thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ledger tr{display:grid;grid-template-columns:36px auto 1fr;gap:6px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .ledger th,.ledger td{display:block;width:auto;padding:0;border:0}
+  .ledger__no{grid-row:1 / span 3;padding-top:3px}
+  .ledger__title{grid-column:2 / -1}
+  .ledger__when{grid-column:2;font-size:13px}
+  .ledger__role{grid-column:3;font-size:13px;line-height:1.2}
+  .ledger__client{grid-column:2 / -1;font-size:13px;color:var(--muted)}
   .nav__links>a:not(.btn){display:none}
   .hero .wrap{flex-direction:column;align-items:stretch;padding-top:64px;padding-bottom:64px;gap:48px}
   .hero__side{flex:none;width:100%;max-width:560px;align-self:center}
@@ -354,6 +388,8 @@ html[data-theme="dark"] .theme [data-set-theme="dark"]{background:var(--accent);
   .summary>div:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:719px){
+  .totop{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px}
+  .bar__end>span{display:none}
   html{scroll-padding-top:72px}
   .nav .wrap{min-height:64px;gap:12px}
   .brand{gap:10px}
