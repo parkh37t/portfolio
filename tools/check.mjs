@@ -275,6 +275,13 @@ async function runtimePass(browser, server) {
     const overflow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     await tab.screenshot({ path: path.join(SHOTS, page.replace('.html', '-mobile.png')), fullPage: true });
     if (overflow > 0) fail(`${page} @390px`, `${overflow}px of horizontal overflow`);
+    // 360px (small Android) too: a fixed-width child that fits at 390 can still spill here.
+    await tab.setViewportSize({ width: 360, height: 780 });
+    await tab.waitForTimeout(300);
+    const narrow = await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (narrow > 0) fail(`${page} @360px`, `${narrow}px of horizontal overflow`);
+    await tab.setViewportSize({ width: 390, height: 844 });
+    await tab.waitForTimeout(300);
 
     // Back to top (assets/site.js): hidden at the top, shown once scrolled,
     // and a tap brings the page home.
@@ -294,7 +301,7 @@ async function runtimePass(browser, server) {
     else if (top.atTop || !top.scrolled || top.after > 4) fail(`${page} @390px`, `back-to-top broken: visible at top ${top.atTop}, visible after scrolling ${top.scrolled}, scrollY after tap ${top.after}`);
     await tab.close();
   }
-  notes.push(`@390px: ${PHONE.join(', ')} — no horizontal overflow, back-to-top works`);
+  notes.push(`@390px and 360px: ${PHONE.join(', ')} — no horizontal overflow, back-to-top works`);
   await ctx.close();
 }
 

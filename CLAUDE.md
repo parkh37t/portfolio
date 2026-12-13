@@ -106,6 +106,13 @@ wrong tone.
 - **Portrait** (`assets/portrait-800.webp`) — 800×533 WebP *with alpha*: the
   dissolve fades to transparent, so the same file works on both grounds. Keep
   the alpha if it is ever replaced.
+- **Suit photo** (`assets/portrait-suit-720.webp`, 720×962) — the full-length
+  photo in the contact section (`.about`), shown black-and-white by a CSS
+  `grayscale` filter, so the file itself stays in colour. Made from the
+  1463×1955 original kept in `79bd489`'s bundle. The contact section follows
+  the pre-Figma footer's composition: cover 04 → photo + motto/bio/quote →
+  call to action with email / LinkedIn / résumé buttons → foot with the
+  clubschool badge.
 - **Hero pipeline card** (`.pipe`) and **P&L mock** (`.mock`, a stand-in
   dashboard with no real numbers) are pure HTML/CSS on the tokens.
 - **AX screenshots** — `assets/ax-*-1568.webp` and `-800.webp`, from Figma,
@@ -123,7 +130,7 @@ wrong tone.
 
 **Always run `npm run check` before pushing.** It serves the site under
 `/portfolio/` the way Pages does, loads every page in Chromium (themed pages in
-both themes, every page but the resume at 390px too), and fails on broken
+both themes, every page but the resume at 390px and 360px too), and fails on broken
 references, orphaned assets, script errors, undecoded images, dropped webfonts,
 missing head tags, dead links, theme breakage, mobile overflow, a broken
 back-to-top button, and page-weight blowups. It writes screenshots to `.check/` — read those to judge how a design
