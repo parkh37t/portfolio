@@ -49,11 +49,21 @@ The current design is the Figma file `8YEkjKO8ZmNOWwRcGXxyUt`, page
 | 리디자인 — 다크 모드 1440 | `25:465` | index.html (dark) |
 | AX 레퍼런스 허브 (라이트) | `23:262` | ax.html |
 | AX 레퍼런스 — 손익 및 프로젝트 관리 (라이트) | `21:262` | ax-pl.html |
-| 컴포넌트 — 리디자인 | `7:161` | case card, AI·AX card |
+| 아카이브 — 프로젝트 아카이브 (라이트) | `51:364` | archive.html |
+| 리디자인 — 라이트 모드 390 (휴대폰) | `53:653` | index.html at 390px |
+| 컴포넌트 — 리디자인 | `7:161` | case card, AI·AX card, 맨 위로 버튼 (`50:366`), 아카이브 행 (`50:367`), 대표 사례 카드 — 모바일 (`55:656`) |
 
-Only 1440px frames exist; the tablet and phone layouts are ours (breakpoints
-1180 / 1023 / 719 / 559 in `site.css`). Figma asset downloads come from
-`www.figma.com`, which is in this environment's allowed hosts.
+The file was synced to the site at commit `9bfe492` (Figma version "사이트
+현행화 — 연락 영역·아카이브·맨 위로·휴대폰 390"): the contact section with the
+suit photo, masked career line, back-to-top, archive and phone frames. When
+the site changes in a way a designer would need, update the matching frame
+too — the dark frame follows the light one through the `포트폴리오 색상`
+collection's 다크 mode, so build in the light frame and clone across.
+
+Only the main page has a phone frame; other tablet and phone layouts are ours
+(breakpoints 1180 / 1023 / 719 / 559 in `site.css`). Figma asset downloads come
+from `www.figma.com` and `upload_assets` posts to `mcp.figma.com`; both are in
+this environment's allowed hosts.
 
 Two translation rules learned matching it:
 
