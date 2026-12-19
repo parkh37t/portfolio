@@ -10,14 +10,16 @@ them, verify, push to `main`, done.
 
 ```
 index.html      메인 포트폴리오 (반응형)
-ax.html         AX 레퍼런스 허브 — AI 에이전트로 만든 결과물 10건
+ax.html         AX 레퍼런스 허브 — AI 에이전트로 만든 결과물 9건
 ax-pl.html      AX 레퍼런스 01 — 본부 손익 및 프로젝트 관리 (화면·프로세스)
-archive.html    프로젝트 아카이브 40건 (2000–2027)
+archive.html    프로젝트 아카이브 37건 (2000–2027)
 resume.html     A4 인쇄용 이력서 (2페이지)
 assets/site.css         shared styles + colour tokens for every page but the resume
 assets/site.js          shared behaviour (back-to-top button), loaded with defer
 assets/noto-sans-kr.css Noto Sans KR @font-face (one woff2 per unicode subset)
 assets/pretendard.css   Pretendard @font-face, used by the resume
+assets/editorial-fonts.css IBM Plex Mono / Inter / Instrument Serif (latin subsets)
+assets/favicon-64.png, apple-touch-icon-180.png  clubschool "cs" tab icon, cut from clubschool-246.webp
 assets/         fonts, images, scripts
 .nojekyll       tells Pages to serve the tree as-is
 tools/check.mjs the verification harness (npm run check)
@@ -27,9 +29,8 @@ There are two generations of page:
 
 - **index.html, ax.html, ax-pl.html, archive.html** — plain HTML +
   `assets/site.css` + `assets/site.js`, no runtime, no inline colours. Built
-  from the Figma redesign (below); the archive has no frame of its own and
-  reuses the AX pages' parts (bar, tint intro, `.area` headers) plus a
-  `table.ledger`. Copy lives in the markup; layout and components live in
+  from the Figma editorial set (below), each page with desktop, tablet and
+  phone frames. Copy lives in the markup; layout and components live in
   `site.css`.
 - **resume.html** — the older Claude Design export, unbundled. Print-only A4,
   Pretendard, inline styles, accent `:root{--accent:#1B44FE}` in its `<style>`.
@@ -40,30 +41,33 @@ There are two generations of page:
 
 ## Design source (Figma)
 
-The current design is the Figma file `8YEkjKO8ZmNOWwRcGXxyUt`, page
-"[NEW] 리디자인 — 현 사이트 개선안" (node `7:160`):
+The current design is the Figma file `8YEkjKO8ZmNOWwRcGXxyUt`, section
+"[NEW] 에디토리얼 세트 — 메인 + 서브 3종" (node `82:3371`), rebuilt in
+December 2026. Each page has light and dark frames at four widths:
 
-| Figma frame | node | page |
-| --- | --- | --- |
-| 리디자인 — 라이트 모드 1440 | `7:186` | index.html (light) |
-| 리디자인 — 다크 모드 1440 | `25:465` | index.html (dark) |
-| AX 레퍼런스 허브 (라이트) | `23:262` | ax.html |
-| AX 레퍼런스 — 손익 및 프로젝트 관리 (라이트) | `21:262` | ax-pl.html |
-| 아카이브 — 프로젝트 아카이브 (라이트) | `51:364` | archive.html |
-| 리디자인 — 라이트 모드 390 (휴대폰) | `53:653` | index.html at 390px |
-| 컴포넌트 — 리디자인 | `7:161` | case card, AI·AX card, 맨 위로 버튼 (`50:366`), 아카이브 행 (`50:367`), 대표 사례 카드 — 모바일 (`55:656`) |
+| page | 1440 light / dark | 834 tablet light / dark | 390 phone light / dark |
+| --- | --- | --- | --- |
+| index.html | `63:1006` / `65:840` | `87:739` / `87:2901` | `83:739` / `85:1353` |
+| ax.html | `79:739` / `82:2029` | `87:1154` / `87:3316` | `84:739` / `85:1724` |
+| ax-pl.html | `80:739` / `82:2450` | `87:1589` / `87:3741` | `85:739` / `85:2120` |
+| archive.html | `81:739` / `82:2661` | `87:1804` / `87:3956` | `85:945` / `85:2327` |
 
-The file was synced to the site at commit `9bfe492` (Figma version "사이트
-현행화 — 연락 영역·아카이브·맨 위로·휴대폰 390"): the contact section with the
-suit photo, masked career line, back-to-top, archive and phone frames. When
-the site changes in a way a designer would need, update the matching frame
-too — the dark frame follows the light one through the `포트폴리오 색상`
-collection's 다크 mode, so build in the light frame and clone across.
+There is also a 1180 tablet-landscape main frame (`92:749`). The editorial
+look: centred 952px column at 1440 (80px gutters), section covers "01 · 02 ·
+03 · 04", mono (IBM Plex Mono) labels, Inter numerals, Instrument Serif
+italic motto. `site.css` breakpoints: ≤1439, ≤1279, ≤1179 (tablet: hamburger
+menu toggled by `site.js`), ≤719 (phone: centred single column, flows turn
+vertical). The theme toggle is one switch (`[data-toggle-theme]`,
+`role="switch"`).
 
-Only the main page has a phone frame; other tablet and phone layouts are ours
-(breakpoints 1180 / 1023 / 719 / 559 in `site.css`). Figma asset downloads come
-from `www.figma.com` and `upload_assets` posts to `mcp.figma.com`; both are in
-this environment's allowed hosts.
+The Figma copy shows client names unmasked; the site masks them per the
+content convention below. The archive holds 37 projects and the hub 9
+results, as in the frames (the storyboard result was dropped).
+
+**`www.figma.com` is blocked by this environment's proxy** (asset and
+screenshot URLs 403), whatever older notes say. Use `get_screenshot` with
+`enableBase64Response: true` to see frames; every image in the set already
+exists in `assets/`.
 
 Two translation rules learned matching it:
 
@@ -86,9 +90,8 @@ predates this and still uses full names; it is the document sent on request.)
 
 Every page except the resume follows a theme. The head script sets
 `html[data-theme]` before first paint: the visitor's stored pick in
-`localStorage.theme`, else the OS preference. index.html (nav) and
-archive.html (bar) have the segmented toggle (`[data-set-theme="light|dark"]`);
-the pick carries to every page.
+`localStorage.theme`, else the OS preference. Every themed page's nav has
+the switch (`[data-toggle-theme]`); the pick carries to every page.
 
 **Redesigned pages** use seven tokens, defined once in `site.css` from the
 Figma variables, light then dark:
@@ -119,17 +122,15 @@ wrong tone.
 - **Suit photo** (`assets/portrait-suit-720.webp`, 720×962) — the full-length
   photo in the contact section (`.about`), shown black-and-white by a CSS
   `grayscale` filter, so the file itself stays in colour. Made from the
-  1463×1955 original kept in `79bd489`'s bundle. The contact section follows
-  the pre-Figma footer's composition: cover 04 → photo + motto/bio/quote →
-  call to action with email / LinkedIn / résumé buttons → foot with the
-  clubschool badge.
-- **Hero pipeline card** (`.pipe`) and **P&L mock** (`.mock`, a stand-in
-  dashboard with no real numbers) are pure HTML/CSS on the tokens.
+  1463×1955 original kept in `79bd489`'s bundle. Section 04: cover → photo
+  + motto/bio/quote → contact (big mailto, LinkedIn, résumé).
+- **Hero schema** (`.schema`: 22년 delivery flow + AI agent row) is pure
+  HTML/CSS on the tokens.
 - **AX screenshots** — `assets/ax-*-1568.webp` and `-800.webp`, from Figma,
   served through `srcset`, lazy-loaded. Same 2.1:1 ratio everywhere
   (1568×744). `ax-pl-cost` is used twice: hub card 01 and screen 1 of ax-pl.
-- **Theme icons** are inline SVG with `currentColor`, so the active state
-  colours them.
+- **Favicon** — `favicon-64.png` / `apple-touch-icon-180.png`, the blue "c"
+  and orange "s" cut from the clubschool wordmark, linked from every page.
 - **Back to top** — `assets/site.js` injects `button.totop` (styled in
   `site.css`) into every page that loads it: it appears after ~¾ of a screen
   of scrolling, smooth-scrolls home (instant under reduced motion), then puts

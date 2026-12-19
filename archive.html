@@ -3,152 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement,k='theme',m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),s;try{s=localStorage.getItem(k)}catch(e){}function set(t){d.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-set-theme]');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',String(b[i].getAttribute('data-set-theme')===t))}set(s==='light'||s==='dark'?s:(m&&m.matches?'dark':'light'));if(m&&m.addEventListener)m.addEventListener('change',function(e){var c;try{c=localStorage.getItem(k)}catch(x){}if(!c)set(e.matches?'dark':'light')});document.addEventListener('DOMContentLoaded',function(){set(d.getAttribute('data-theme'))});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-set-theme]');if(!b)return;var t=b.getAttribute('data-set-theme');set(t);try{localStorage.setItem(k,t)}catch(x){}})})();</script>
+<script>(function(){var d=document.documentElement,k='theme',m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),s;try{s=localStorage.getItem(k)}catch(e){}function set(t){d.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-set-theme]'),i;for(i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',String(b[i].getAttribute('data-set-theme')===t));b=document.querySelectorAll('[data-toggle-theme]');for(i=0;i<b.length;i++)b[i].setAttribute('aria-checked',String(t==='dark'))}set(s==='light'||s==='dark'?s:(m&&m.matches?'dark':'light'));if(m&&m.addEventListener)m.addEventListener('change',function(e){var c;try{c=localStorage.getItem(k)}catch(x){}if(!c)set(e.matches?'dark':'light')});document.addEventListener('DOMContentLoaded',function(){set(d.getAttribute('data-theme'))});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-set-theme],[data-toggle-theme]');if(!b)return;var t=b.hasAttribute('data-toggle-theme')?(d.getAttribute('data-theme')==='dark'?'light':'dark'):b.getAttribute('data-set-theme');set(t);try{localStorage.setItem(k,t)}catch(x){}})})();</script>
 <title>프로젝트 아카이브 2000–2027 — 박재하</title>
-<meta name="description" content="2000년부터 2027년까지 수행한 프로젝트 40건의 아카이브. 공식 투입인력 프로필(2026.08)과 경력 이력서에 기재된 사업만 수록하며, 고객사명은 첫 글자만 남겼습니다.">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
+<meta name="description" content="22년간 맡아 온 프로젝트 37건의 아카이브. 사업관리, PMO, PM, 제안을 직접 맡아 수행한 사업이며, 공식 투입인력 프로필(2026.08)과 경력 이력서 기준입니다. 고객사명은 첫 글자만 남겼습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parkh37t.github.io/portfolio/archive.html">
 <meta property="og:title" content="프로젝트 아카이브 2000–2027 — 박재하">
-<meta property="og:description" content="2000년부터 2027년까지 수행한 프로젝트 40건의 아카이브.">
+<meta property="og:description" content="22년간 맡아 온 프로젝트 37건의 아카이브.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/noto-sans-kr.css">
+<link rel="stylesheet" href="assets/editorial-fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 
-<header class="bar">
-  <div class="wrap">
-    <a href="index.html">←&nbsp;&nbsp;포트폴리오로 돌아가기</a>
-    <div class="bar__end">
-      <span>프로젝트 아카이브</span>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="박재하 Jaeha Park — 포트폴리오 메인">
+      <span class="brand__name">박재하</span>
+      <span class="brand__en">JAEHA PARK</span>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <img class="brand__logo" src="assets/clubschool-246.webp" width="102" height="24" alt="clubschool">
+    </a>
+    <div class="nav__end">
+      <nav class="menu" id="menu" aria-label="주요 메뉴">
+      <a href="ax.html">01  AI·AX</a>
+      <a href="index.html#projects">02  주요 프로젝트</a>
+      <a href="index.html#career">03  경력</a>
+      <a href="index.html#contact">04  연락</a>
+      </nav>
       <div class="theme" role="group" aria-label="화면 테마">
-        <button type="button" data-set-theme="light" aria-label="라이트 모드"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" aria-hidden="true"><path d="M10.6667 8C10.6667 9.47276 9.47276 10.6667 8 10.6667C6.52724 10.6667 5.33333 9.47276 5.33333 8C5.33333 6.52724 6.52724 5.33333 8 5.33333C9.47276 5.33333 10.6667 6.52724 10.6667 8Z"/><path d="M8 1.33333V2.66667M8 13.3333V14.6667M3.26667 3.26667L4.2 4.2M11.8 11.8L12.7333 12.7333M1.33333 8H2.66667M13.3333 8H14.6667M3.26667 12.7333L4.2 11.8M11.8 4.2L12.7333 3.26667"/></svg></button>
-        <button type="button" data-set-theme="dark" aria-label="다크 모드"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.33333" stroke-linejoin="round" aria-hidden="true"><path d="M14 8.53333C13.8938 9.66738 13.467 10.7478 12.7695 11.6482C12.0719 12.5487 11.1325 13.232 10.061 13.6183C8.98951 14.0046 7.83018 14.0779 6.71855 13.8296C5.60692 13.5814 4.5889 13.0219 3.7835 12.2165C2.9781 11.4111 2.41858 10.3931 2.17036 9.28145C1.92213 8.16982 1.99545 7.01049 2.38174 5.93899C2.76803 4.86748 3.45133 3.92806 4.35178 3.23054C5.25223 2.53302 6.33262 2.10621 7.46667 2C6.79266 2.89867 6.46544 4.0103 6.54507 5.13082C6.62471 6.25133 7.10585 7.30551 7.90017 8.09983C8.69449 8.89415 9.74867 9.37529 10.8692 9.45493C11.9897 9.53456 13.1013 9.20734 14 8.53333Z"/></svg></button>
+        <button type="button" data-set-theme="light">라이트</button>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-label="다크 모드" data-toggle-theme></button>
+        <button type="button" data-set-theme="dark">다크</button>
       </div>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-<section class="intro" data-sec>
-  <div class="wrap">
-    <span class="tag">2000 – 2027</span>
-    <h1>프로젝트 아카이브 40건</h1>
-    <p class="intro__lead">공식 투입인력 프로필(2026.08)과 경력 이력서에 기재된 사업만 수록함. 고객사명은 첫 글자만 남기고 가렸음.</p>
-    <div class="summary">
-      <div><b>15건</b><strong>와○○</strong><span>2019.09 – 현재</span></div>
-      <div><b>8건</b><strong>대림산업 · 대림코퍼레이션</strong><span>2016.08 – 2019.08</span></div>
-      <div><b>14건</b><strong>아이온커뮤니케이션즈</strong><span>2003.04 – 2014.08</span></div>
-      <div><b>3건</b><strong>독립 사업 · 초기 경력</strong><span>2014 – 2016 · 2000 – 2002</span></div>
-    </div>
+<section class="pagehead pagehead--tall" data-sec>
+  <div class="mast"><a href="index.html">← 포트폴리오 메인</a><span>PORTFOLIO / 프로젝트 아카이브</span><span>SEOUL · KST</span></div>
+  <div class="pagehead__body">
+    <p class="kicker kicker--split"><span>프로젝트 아카이브</span><span>2000 – 2027</span></p>
+    <h1>22년간 맡아 온<br>프로젝트 37건</h1>
+    <p class="pagehead__lead">사업관리, PMO, PM, 제안을 직접 맡아 수행한 사업입니다. 공식 투입인력 프로필(2026.08)과 경력 이력서 기준입니다.</p>
+  </div>
+  <div class="stats stats--4">
+    <div><b>12건</b><strong>와○○</strong><small>2019.09 – 현재</small></div>
+    <div><b>8건</b><strong>대림산업 · 대림코퍼레이션</strong><small>2016.08 – 2019.08</small></div>
+    <div><b>14건</b><strong>아이온커뮤니케이션즈</strong><small>2003.04 – 2014.08</small></div>
+    <div><b>3건</b><strong>독립 사업 · 초기 경력</strong><small>2014 – 2016 · 2000 – 2002</small></div>
   </div>
 </section>
 
-<section class="area era" id="wylie" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>01</b><h2>와○○</h2><p>2019.09 – 현재 · 본부장 — 사업관리 · 조직관리 · PMO · 15건</p></div>
+<section class="sec era band" id="era-01" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">01</p><p class="label">12건</p></div>
+      <div class="era__name"><h2>와○○</h2><p>2019.09 – 현재 · 본부장<span class="full"> — 사업관리 · 조직관리 · PMO</span></p></div>
+    </header>
     <table class="ledger">
-      <thead><tr><th scope="col">No.</th><th scope="col">프로젝트</th><th scope="col">기간</th><th scope="col">역할</th><th scope="col">고객사</th></tr></thead>
+      <caption class="sr-only">와○○ 프로젝트 12건</caption>
+      <thead><tr><th class="c-no" scope="col">No.</th><th class="c-what" scope="col">프로젝트</th><th class="c-when" scope="col">기간</th><th class="c-role" scope="col">역할</th><th class="c-who" scope="col">고객사</th></tr></thead>
       <tbody>
-        <tr><td class="ledger__no">01</td><th scope="row" class="ledger__title">AX 에이전트 파이프라인 · 방법론 정립</th><td class="ledger__when">2026.09</td><td class="ledger__role">방법론 설계 · 총괄</td><td class="ledger__client">와○○ (내부)</td></tr>
-        <tr><td class="ledger__no">02</td><th scope="row" class="ledger__title">디지털뱅킹 리빌딩 1단계 구축 <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2026.07 – 2027.07</td><td class="ledger__role">사업관리</td><td class="ledger__client">기○은행 / 핑○</td></tr>
-        <tr><td class="ledger__no">03</td><th scope="row" class="ledger__title">PB AI 에이전트 구축 <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2026.04 – 2027.09</td><td class="ledger__role">사업관리</td><td class="ledger__client">우○은행 / E○○○</td></tr>
-        <tr><td class="ledger__no">04</td><th scope="row" class="ledger__title">TM 교육시스템(LMS) 구축 <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2026.02 – 2026.10</td><td class="ledger__role">사업총괄 (PMO)</td><td class="ledger__client">메○○화재</td></tr>
-        <tr><td class="ledger__no">05</td><th scope="row" class="ledger__title">PA 모바일 영업지원시스템 구축 <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2026.02 – 2026.09</td><td class="ledger__role">사업관리</td><td class="ledger__client">D○손해보험</td></tr>
-        <tr><td class="ledger__no">06</td><th scope="row" class="ledger__title">F○○○ 원○ 차세대 구축 UI/UX <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2025.01 – 2026.03</td><td class="ledger__role">사업관리</td><td class="ledger__client">하○은행 / L○ C○○</td></tr>
-        <tr><td class="ledger__no">07</td><th scope="row" class="ledger__title">모바일브랜치 구축 <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2025.02 – 2025.09</td><td class="ledger__role">사업관리</td><td class="ledger__client">기○은행 / 핑○</td></tr>
-        <tr><td class="ledger__no">08</td><th scope="row" class="ledger__title">C○○ C○○○ 고도화 <span class="tag tag--soft tag--sm">주요</span></th><td class="ledger__when">2025.06 – 2025.12</td><td class="ledger__role">사업관리</td><td class="ledger__client">C○○</td></tr>
-        <tr><td class="ledger__no">09</td><th scope="row" class="ledger__title">종○○건강몰 리뉴얼 UI/UX 개발</th><td class="ledger__when">2022.02 – 2023.05</td><td class="ledger__role">PM</td><td class="ledger__client">종○○건강</td></tr>
-        <tr><td class="ledger__no">10</td><th scope="row" class="ledger__title">이○○24 스마트오더 시스템 구축</th><td class="ledger__when">2021.06 – 2022.01</td><td class="ledger__role">PM</td><td class="ledger__client">이○○24</td></tr>
-        <tr><td class="ledger__no">11</td><th scope="row" class="ledger__title">오○맥주 전자발주시스템</th><td class="ledger__when">2020.11 – 2021.05</td><td class="ledger__role">PM</td><td class="ledger__client">오○맥주</td></tr>
-        <tr><td class="ledger__no">12</td><th scope="row" class="ledger__title">소○○○ 렌탈샵 구축</th><td class="ledger__when">2020.07 – 2020.11</td><td class="ledger__role">PM · 기획</td><td class="ledger__client">소○○○</td></tr>
-        <tr><td class="ledger__no">13</td><th scope="row" class="ledger__title">소○○○ 홈페이지 신규 구축 (RENTAL MALL)</th><td class="ledger__when">2020.07 – 2020.11</td><td class="ledger__role">PM</td><td class="ledger__client">소○호텔앤리조트</td></tr>
-        <tr><td class="ledger__no">14</td><th scope="row" class="ledger__title">초○○○ 온라인몰 리뉴얼</th><td class="ledger__when">2020.06</td><td class="ledger__role">PMO</td><td class="ledger__client">초○○○</td></tr>
-        <tr><td class="ledger__no">15</td><th scope="row" class="ledger__title">현○자동차 모빌리티 서비스플랫폼 구축 · PoC 운영</th><td class="ledger__when">2019.10 – 2020.05</td><td class="ledger__role">PM</td><td class="ledger__client">현○자동차</td></tr>
+        <tr><td class="c-no">01</td><td class="c-what"><span class="what"><span>AX 에이전트 파이프라인 · 방법론 정립</span></span></td><td class="c-when">2026.09</td><td class="c-role">방법론 설계 · 총괄</td><td class="c-who">와○○ (내부)</td></tr>
+        <tr class="key"><td class="c-no">02</td><td class="c-what"><span class="what"><span>기○은행 디지털뱅킹 리빌딩 1단계 구축</span><span class="pin">주요</span></span></td><td class="c-when">2026.07 – 2027.07</td><td class="c-role">사업관리</td><td class="c-who">기○은행 / 핑○</td></tr>
+        <tr class="key"><td class="c-no">03</td><td class="c-what"><span class="what"><span>메○○화재 TM 교육시스템(LMS) 구축</span><span class="pin">주요</span></span></td><td class="c-when">2026.02 – 2026.12</td><td class="c-role">사업총괄 (PMO)</td><td class="c-who">메○○화재</td></tr>
+        <tr class="key"><td class="c-no">04</td><td class="c-what"><span class="what"><span>D○손해보험 PA 모바일 영업지원시스템 구축</span><span class="pin">주요</span></span></td><td class="c-when">2026.02 – 2026.09</td><td class="c-role">사업관리</td><td class="c-who">D○손해보험</td></tr>
+        <tr class="key"><td class="c-no">05</td><td class="c-what"><span class="what"><span>하○은행 F○○○ 원○ 차세대 구축 UI/UX</span><span class="pin">주요</span></span></td><td class="c-when">2025.01 – 2026.03</td><td class="c-role">사업관리</td><td class="c-who">하○은행 / L○ C○○</td></tr>
+        <tr class="key"><td class="c-no">06</td><td class="c-what"><span class="what"><span>기○은행 모바일브랜치 구축</span><span class="pin">주요</span></span></td><td class="c-when">2025.02 – 2025.09</td><td class="c-role">사업관리</td><td class="c-who">기○은행 / 핑○</td></tr>
+        <tr class="key"><td class="c-no">07</td><td class="c-what"><span class="what"><span>C○○ C○○○ 고도화</span><span class="pin">주요</span></span></td><td class="c-when">2025.06 – 2025.12</td><td class="c-role">사업관리</td><td class="c-who">C○○</td></tr>
+        <tr><td class="c-no">08</td><td class="c-what"><span class="what"><span>종○○건강몰 리뉴얼 UI/UX 개발</span></span></td><td class="c-when">2022.02 – 2023.05</td><td class="c-role">PM</td><td class="c-who">종○○건강</td></tr>
+        <tr><td class="c-no">09</td><td class="c-what"><span class="what"><span>이○○24 스마트오더 시스템 구축</span></span></td><td class="c-when">2021.06 – 2022.01</td><td class="c-role">PM</td><td class="c-who">이○○24</td></tr>
+        <tr><td class="c-no">10</td><td class="c-what"><span class="what"><span>오○맥주 전자발주시스템</span></span></td><td class="c-when">2020.11 – 2021.05</td><td class="c-role">PM</td><td class="c-who">오○맥주</td></tr>
+        <tr><td class="c-no">11</td><td class="c-what"><span class="what"><span>소○○○ 렌탈샵 구축</span></span></td><td class="c-when">2020.07 – 2020.11</td><td class="c-role">PM · 기획</td><td class="c-who">소○○○</td></tr>
+        <tr><td class="c-no">12</td><td class="c-what"><span class="what"><span>현○자동차 모빌리티 서비스플랫폼 구축 · PoC 운영</span></span></td><td class="c-when">2019.10 – 2020.05</td><td class="c-role">PM</td><td class="c-who">현○자동차</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="area era" id="daelim" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>02</b><h2>대림산업 · 대림코퍼레이션</h2><p>2016.08 – 2019.08 · 부장 — 전사 PI 기획 · PM · 8건</p></div>
+<section class="sec era band" id="era-02" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">02</p><p class="label">8건</p></div>
+      <div class="era__name"><h2>대림산업 · 대림코퍼레이션</h2><p>2016.08 – 2019.08 · 부장<span class="full"> — 전사 PI 기획 · PM</span></p></div>
+    </header>
     <table class="ledger">
-      <thead><tr><th scope="col">No.</th><th scope="col">프로젝트</th><th scope="col">기간</th><th scope="col">역할</th><th scope="col">고객사</th></tr></thead>
+      <caption class="sr-only">대림산업 · 대림코퍼레이션 프로젝트 8건</caption>
+      <thead><tr><th class="c-no" scope="col">No.</th><th class="c-what" scope="col">프로젝트</th><th class="c-when" scope="col">기간</th><th class="c-role" scope="col">역할</th><th class="c-who" scope="col">고객사</th></tr></thead>
       <tbody>
-        <tr><td class="ledger__no">16</td><th scope="row" class="ledger__title">자금관리 시스템(FBS) 재구축</th><td class="ledger__when">2019.03 – 2019.08</td><td class="ledger__role">PM</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">17</td><th scope="row" class="ledger__title">Man Hour 관리 시스템</th><td class="ledger__when">2019.01 – 2019.05</td><td class="ledger__role">PM</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">18</td><th scope="row" class="ledger__title">Win7 → Win10 업무시스템 전환</th><td class="ledger__when">2018.01 – 2018.10</td><td class="ledger__role">PM</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">19</td><th scope="row" class="ledger__title">Windows10 전환 (도메인 이행)</th><td class="ledger__when">2017.12 – 2018.12</td><td class="ledger__role">PM · PL</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">20</td><th scope="row" class="ledger__title">종합자료실 개선</th><td class="ledger__when">2017.07 – 2017.12</td><td class="ledger__role">PM · PL</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">21</td><th scope="row" class="ledger__title">종합자료실 재구축</th><td class="ledger__when">2017.02 – 2017.08</td><td class="ledger__role">PI 기획</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">22</td><th scope="row" class="ledger__title">사내표준시스템 재구축</th><td class="ledger__when">2016.08 – 2017.05</td><td class="ledger__role">PM · PL</td><td class="ledger__client">대림산업</td></tr>
-        <tr><td class="ledger__no">23</td><th scope="row" class="ledger__title">사내표준시스템 기획 · 구축</th><td class="ledger__when">2016.08 – 2017.03</td><td class="ledger__role">기획 · PM</td><td class="ledger__client">대림산업</td></tr>
+        <tr><td class="c-no">13</td><td class="c-what"><span class="what"><span>자금관리 시스템(FBS) 재구축</span></span></td><td class="c-when">2019.03 – 2019.08</td><td class="c-role">PM</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">14</td><td class="c-what"><span class="what"><span>Man Hour 관리 시스템</span></span></td><td class="c-when">2019.01 – 2019.05</td><td class="c-role">PM</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">15</td><td class="c-what"><span class="what"><span>Win7 → Win10 업무시스템 전환</span></span></td><td class="c-when">2018.01 – 2018.10</td><td class="c-role">PM</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">16</td><td class="c-what"><span class="what"><span>Windows10 전환 (도메인 이행)</span></span></td><td class="c-when">2017.12 – 2018.12</td><td class="c-role">PM · PL</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">17</td><td class="c-what"><span class="what"><span>종합자료실 개선</span></span></td><td class="c-when">2017.07 – 2017.12</td><td class="c-role">PM · PL</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">18</td><td class="c-what"><span class="what"><span>종합자료실 재구축</span></span></td><td class="c-when">2017.02 – 2017.08</td><td class="c-role">PI 기획</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">19</td><td class="c-what"><span class="what"><span>사내표준시스템 재구축</span></span></td><td class="c-when">2016.08 – 2017.05</td><td class="c-role">PM · PL</td><td class="c-who">대림산업</td></tr>
+        <tr><td class="c-no">20</td><td class="c-what"><span class="what"><span>사내표준시스템 기획 · 구축</span></span></td><td class="c-when">2016.08 – 2017.03</td><td class="c-role">기획 · PM</td><td class="c-who">대림산업</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="area era" id="independent" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>03</b><h2>독립 사업</h2><p>2014 – 2016 · 사업 계획 · PM · 1건</p></div>
+<section class="sec era band" id="era-03" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">03</p><p class="label">1건</p></div>
+      <div class="era__name"><h2>독립 사업</h2><p>2014 – 2016 · 사업 계획 · PM</p></div>
+    </header>
     <table class="ledger">
-      <thead><tr><th scope="col">No.</th><th scope="col">프로젝트</th><th scope="col">기간</th><th scope="col">역할</th><th scope="col">고객사</th></tr></thead>
+      <caption class="sr-only">독립 사업 프로젝트 1건</caption>
+      <thead><tr><th class="c-no" scope="col">No.</th><th class="c-what" scope="col">프로젝트</th><th class="c-when" scope="col">기간</th><th class="c-role" scope="col">역할</th><th class="c-who" scope="col">고객사</th></tr></thead>
       <tbody>
-        <tr><td class="ledger__no">24</td><th scope="row" class="ledger__title">시애틀 US Branch 자동차부품 신사업</th><td class="ledger__when">2015.01 – 2015.12</td><td class="ledger__role">사업 계획</td><td class="ledger__client">홍○브레이크</td></tr>
+        <tr><td class="c-no">21</td><td class="c-what"><span class="what"><span>시애틀 US Branch 자동차부품 신사업</span></span></td><td class="c-when">2015.01 – 2015.12</td><td class="c-role">사업 계획</td><td class="c-who">홍○브레이크</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="area era" id="ion" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>04</b><h2>아이온커뮤니케이션즈</h2><p>2003.04 – 2014.08 · 디지털컨버전스 사업본부 부장 · 14건</p></div>
+<section class="sec era band" id="era-04" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">04</p><p class="label">14건</p></div>
+      <div class="era__name"><h2>아이온커뮤니케이션즈</h2><p>2003.04 – 2014.08 · 디지털컨버전스 사업본부 부장</p></div>
+    </header>
     <table class="ledger">
-      <thead><tr><th scope="col">No.</th><th scope="col">프로젝트</th><th scope="col">기간</th><th scope="col">역할</th><th scope="col">고객사</th></tr></thead>
+      <caption class="sr-only">아이온커뮤니케이션즈 프로젝트 14건</caption>
+      <thead><tr><th class="c-no" scope="col">No.</th><th class="c-what" scope="col">프로젝트</th><th class="c-when" scope="col">기간</th><th class="c-role" scope="col">역할</th><th class="c-who" scope="col">고객사</th></tr></thead>
       <tbody>
-        <tr><td class="ledger__no">25</td><th scope="row" class="ledger__title">용○시디지털산업진흥원 시스템 고도화</th><td class="ledger__when">2014.05 – 2014.08</td><td class="ledger__role">영업대표 · 제안 · 사업총괄 PM</td><td class="ledger__client">용○시디지털산업진흥원</td></tr>
-        <tr><td class="ledger__no">26</td><th scope="row" class="ledger__title">대○ 스마트 MOS (Mobile Office System) 고도화</th><td class="ledger__when">2014.03 – 2014.08</td><td class="ledger__role">영업대표 · Pre-Sales</td><td class="ledger__client">대○</td></tr>
-        <tr><td class="ledger__no">27</td><th scope="row" class="ledger__title">K○ 전사통합 CMS ITO 사업 (C-pms)</th><td class="ledger__when">2014.01 – 2014.08</td><td class="ledger__role">PM</td><td class="ledger__client">L○ C○○</td></tr>
-        <tr><td class="ledger__no">28</td><th scope="row" class="ledger__title">K○ BIT c-pms(CMS) 고도화</th><td class="ledger__when">2013 – 2014.08</td><td class="ledger__role">Pre-Sales</td><td class="ledger__client">K○ / L○ C○○</td></tr>
-        <tr><td class="ledger__no">29</td><th scope="row" class="ledger__title">북미 실증용 Open-ADR 2.0 기반 DRMS 고도화</th><td class="ledger__when">2013.11 – 2013.12</td><td class="ledger__role">사업총괄 · Pre-Sales</td><td class="ledger__client">—</td></tr>
-        <tr><td class="ledger__no">30</td><th scope="row" class="ledger__title">K○ MVNO 사업관리시스템 신규기능 개발</th><td class="ledger__when">2013.10 – 2014.08</td><td class="ledger__role">사업총괄 · Pre-Sales</td><td class="ledger__client">K○</td></tr>
-        <tr><td class="ledger__no">31</td><th scope="row" class="ledger__title">L○○○ 플랫폼 상품정보 종합관리 시스템</th><td class="ledger__when">2013.08 – 2013.12</td><td class="ledger__role">PM</td><td class="ledger__client">롯○면세점</td></tr>
-        <tr><td class="ledger__no">32</td><th scope="row" class="ledger__title">Genome Cloud 유전체 DB (g-Database) 구축</th><td class="ledger__when">2013.06 – 2013.12</td><td class="ledger__role">사업총괄 Director</td><td class="ledger__client">K○</td></tr>
-        <tr><td class="ledger__no">33</td><th scope="row" class="ledger__title">면세점 비즈니스 사업 (Broadleaf Commerce 기반 이커머스)</th><td class="ledger__when">2012 – 2013</td><td class="ledger__role">기획 · PM · 제안 영업</td><td class="ledger__client">롯○닷컴 · 롯○면세점</td></tr>
-        <tr><td class="ledger__no">34</td><th scope="row" class="ledger__title">슈퍼 EC사이트 상품정보 종합관리 시스템</th><td class="ledger__when">2013.06 – 2013.12</td><td class="ledger__role">사업총괄 Director</td><td class="ledger__client">—</td></tr>
-        <tr><td class="ledger__no">35</td><th scope="row" class="ledger__title">Advanced Technology Center 국책 사업 (전력IT DR)</th><td class="ledger__when">2012</td><td class="ledger__role">기술 제안 영업</td><td class="ledger__client">K○</td></tr>
-        <tr><td class="ledger__no">36</td><th scope="row" class="ledger__title">K○ 유/무선 오픈마켓플레이스 Seller Site 구축</th><td class="ledger__when">2010 – 2011</td><td class="ledger__role">기획 · 수행 총괄 · SI Pre-Sales</td><td class="ledger__client">K○</td></tr>
-        <tr><td class="ledger__no">37</td><th scope="row" class="ledger__title">무선인터넷 포탈 서비스 시스템 구축</th><td class="ledger__when">2009 – 2010</td><td class="ledger__role">기획 · SI 영업 제안</td><td class="ledger__client">K○</td></tr>
-        <tr><td class="ledger__no">38</td><th scope="row" class="ledger__title">컨텐츠 메타 표준화 컨설팅 · 사업화</th><td class="ledger__when">2008 – 2009</td><td class="ledger__role">기획 · 경쟁 제안</td><td class="ledger__client">K○</td></tr>
+        <tr><td class="c-no">22</td><td class="c-what"><span class="what"><span>용○시디지털산업진흥원 시스템 고도화</span></span></td><td class="c-when">2014.05 – 2014.08</td><td class="c-role">영업대표 · 제안 · 사업총괄 PM</td><td class="c-who">용○시디지털산업진흥원</td></tr>
+        <tr><td class="c-no">23</td><td class="c-what"><span class="what"><span>대○ 스마트 MOS (Mobile Office System) 고도화</span></span></td><td class="c-when">2014.03 – 2014.08</td><td class="c-role">영업대표 · Pre-Sales</td><td class="c-who">대○</td></tr>
+        <tr><td class="c-no">24</td><td class="c-what"><span class="what"><span>K○ 전사통합 CMS ITO 사업 (C-pms)</span></span></td><td class="c-when">2014.01 – 2014.08</td><td class="c-role">PM</td><td class="c-who">L○ C○○</td></tr>
+        <tr><td class="c-no">25</td><td class="c-what"><span class="what"><span>K○ BIT c-pms(CMS) 고도화</span></span></td><td class="c-when">2013 – 2014.08</td><td class="c-role">Pre-Sales</td><td class="c-who">K○ / L○ C○○</td></tr>
+        <tr><td class="c-no">26</td><td class="c-what"><span class="what"><span>북미 실증용 Open-ADR 2.0 기반 DRMS 고도화</span></span></td><td class="c-when">2013.11 – 2013.12</td><td class="c-role">사업총괄 · Pre-Sales</td><td class="c-who">—</td></tr>
+        <tr><td class="c-no">27</td><td class="c-what"><span class="what"><span>K○ MVNO 사업관리시스템 신규기능 개발</span></span></td><td class="c-when">2013.10 – 2014.08</td><td class="c-role">사업총괄 · Pre-Sales</td><td class="c-who">K○</td></tr>
+        <tr><td class="c-no">28</td><td class="c-what"><span class="what"><span>L○○○ 플랫폼 상품정보 종합관리 시스템</span></span></td><td class="c-when">2013.08 – 2013.12</td><td class="c-role">PM</td><td class="c-who">롯○면세점</td></tr>
+        <tr><td class="c-no">29</td><td class="c-what"><span class="what"><span>Genome Cloud 유전체 DB (g-Database) 구축</span></span></td><td class="c-when">2013.06 – 2013.12</td><td class="c-role">사업총괄 Director</td><td class="c-who">K○</td></tr>
+        <tr><td class="c-no">30</td><td class="c-what"><span class="what"><span>면세점 비즈니스 사업 (Broadleaf Commerce 기반 이커머스)</span></span></td><td class="c-when">2012 – 2013</td><td class="c-role">기획 · PM · 제안 영업</td><td class="c-who">롯○닷컴 · 롯○면세점</td></tr>
+        <tr><td class="c-no">31</td><td class="c-what"><span class="what"><span>슈퍼 EC사이트 상품정보 종합관리 시스템</span></span></td><td class="c-when">2013.06 – 2013.12</td><td class="c-role">사업총괄 Director</td><td class="c-who">—</td></tr>
+        <tr><td class="c-no">32</td><td class="c-what"><span class="what"><span>Advanced Technology Center 국책 사업 (전력IT DR)</span></span></td><td class="c-when">2012</td><td class="c-role">기술 제안 영업</td><td class="c-who">K○</td></tr>
+        <tr><td class="c-no">33</td><td class="c-what"><span class="what"><span>K○ 유/무선 오픈마켓플레이스 Seller Site 구축</span></span></td><td class="c-when">2010 – 2011</td><td class="c-role">기획 · 수행 총괄 · SI Pre-Sales</td><td class="c-who">K○</td></tr>
+        <tr><td class="c-no">34</td><td class="c-what"><span class="what"><span>무선인터넷 포탈 서비스 시스템 구축</span></span></td><td class="c-when">2009 – 2010</td><td class="c-role">기획 · SI 영업 제안</td><td class="c-who">K○</td></tr>
+        <tr><td class="c-no">35</td><td class="c-what"><span class="what"><span>컨텐츠 메타 표준화 컨설팅 · 사업화</span></span></td><td class="c-when">2008 – 2009</td><td class="c-role">기획 · 경쟁 제안</td><td class="c-who">K○</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
-<section class="area era" id="early" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>05</b><h2>인디게이트 · 지지피</h2><p>2000 – 2002 · 웹 서비스 · 신규 사업 기획 · 2건</p></div>
+<section class="sec era band" id="era-05" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">05</p><p class="label">2건</p></div>
+      <div class="era__name"><h2>인디게이트 · 지지피</h2><p>2000 – 2002 · 웹 서비스 · 신규 사업 기획</p></div>
+    </header>
     <table class="ledger">
-      <thead><tr><th scope="col">No.</th><th scope="col">프로젝트</th><th scope="col">기간</th><th scope="col">역할</th><th scope="col">고객사</th></tr></thead>
+      <caption class="sr-only">인디게이트 · 지지피 프로젝트 2건</caption>
+      <thead><tr><th class="c-no" scope="col">No.</th><th class="c-what" scope="col">프로젝트</th><th class="c-when" scope="col">기간</th><th class="c-role" scope="col">역할</th><th class="c-who" scope="col">고객사</th></tr></thead>
       <tbody>
-        <tr><td class="ledger__no">39</td><th scope="row" class="ledger__title">신규 사업 기획</th><td class="ledger__when">2002</td><td class="ledger__role">신규 사업 기획</td><td class="ledger__client">지지피</td></tr>
-        <tr><td class="ledger__no">40</td><th scope="row" class="ledger__title">웹 · 서비스 기획, 사내 그룹웨어 개발</th><td class="ledger__when">2000 – 2001</td><td class="ledger__role">기획 · 개발</td><td class="ledger__client">인디게이트</td></tr>
+        <tr><td class="c-no">36</td><td class="c-what"><span class="what"><span>신규 사업 기획</span></span></td><td class="c-when">2002</td><td class="c-role">신규 사업 기획</td><td class="c-who">지지피</td></tr>
+        <tr><td class="c-no">37</td><td class="c-what"><span class="what"><span>웹 · 서비스 기획, 사내 그룹웨어 개발</span></span></td><td class="c-when">2000 – 2001</td><td class="c-role">기획 · 개발</td><td class="c-who">인디게이트</td></tr>
       </tbody>
     </table>
   </div>
+</section>
+
+<section class="band pager-band pager-band--archive" aria-label="다른 페이지" data-sec>
+  <div class="col pager"><a href="index.html">←  포트폴리오 메인</a><a href="ax.html">AX 레퍼런스 보기  →</a></div>
 </section>
 
 </main>
 
-<footer class="endbar">
-  <div class="wrap">
-    <a href="index.html">←&nbsp;&nbsp;포트폴리오 메인으로</a>
-    <span>© 2026 박재하 · 출처: 공식 투입인력 프로필 (2026.08)</span>
-  </div>
+<footer class="foot">
+  <div class="foot__in"><span>© 2026 박재하</span><span>SEOUL · KST</span><span>Claude로 기획 → 설계 → 개발</span></div>
 </footer>
-
 </body>
 </html>

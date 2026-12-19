@@ -1,6 +1,21 @@
 /* Shared behaviour for the pages on assets/site.css. Loaded with `defer`.
  * The theme itself is set by each page's inline head script, before paint. */
 (function () {
+  // Menu button (tablet and phone): opens the section links under the bar.
+  var nav = document.querySelector('.nav');
+  var burger = nav && nav.querySelector('.burger');
+  if (burger) {
+    var close = function () { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); };
+    burger.addEventListener('click', function () {
+      var open = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('.menu a').forEach(function (a) { a.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
+  }
+
   // Back to top: a round button bottom-right that appears once the visitor has
   // scrolled most of a screen, and smooth-scrolls home (instantly if they ask
   // for reduced motion). Hidden with visibility, so it is out of the tab order
@@ -30,7 +45,7 @@
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     // Keyboard users land on the first link at the top instead of on a
     // button that is about to disappear.
-    var first = document.querySelector('.nav a, .bar a');
+    var first = document.querySelector('.nav a');
     if (first) first.focus({ preventScroll: true });
   });
 })();

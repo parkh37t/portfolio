@@ -3,248 +3,287 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var d=document.documentElement,k='theme',m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),s;try{s=localStorage.getItem(k)}catch(e){}function set(t){d.setAttribute('data-theme',t)}set(s==='light'||s==='dark'?s:(m&&m.matches?'dark':'light'));if(m&&m.addEventListener)m.addEventListener('change',function(e){var c;try{c=localStorage.getItem(k)}catch(x){}if(!c)set(e.matches?'dark':'light')})})();</script>
-<title>AX 레퍼런스 — 업무를 AI 에이전트로 다시 만든 결과물 10건 · 박재하</title>
-<meta name="description" content="경영관리, 기획·설계, 제안, 조직 운영 네 영역에서 본부 업무를 AI 에이전트로 바꾼 결과물 10건. 실제 업무에 쓰거나 시연한 화면이며, 고객사명·금액·주소는 가렸습니다.">
+<script>(function(){var d=document.documentElement,k='theme',m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),s;try{s=localStorage.getItem(k)}catch(e){}function set(t){d.setAttribute('data-theme',t);var b=document.querySelectorAll('[data-set-theme]'),i;for(i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',String(b[i].getAttribute('data-set-theme')===t));b=document.querySelectorAll('[data-toggle-theme]');for(i=0;i<b.length;i++)b[i].setAttribute('aria-checked',String(t==='dark'))}set(s==='light'||s==='dark'?s:(m&&m.matches?'dark':'light'));if(m&&m.addEventListener)m.addEventListener('change',function(e){var c;try{c=localStorage.getItem(k)}catch(x){}if(!c)set(e.matches?'dark':'light')});document.addEventListener('DOMContentLoaded',function(){set(d.getAttribute('data-theme'))});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-set-theme],[data-toggle-theme]');if(!b)return;var t=b.hasAttribute('data-toggle-theme')?(d.getAttribute('data-theme')==='dark'?'light':'dark'):b.getAttribute('data-set-theme');set(t);try{localStorage.setItem(k,t)}catch(x){}})})();</script>
+<title>AI 에이전트로 직접 만든 업무 시스템 9건 — 박재하 AX 레퍼런스</title>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
+<meta name="description" content="경영관리, 기획·설계, 제안, 조직 운영 네 영역의 업무를 직접 설계하여 AI 에이전트로 구현한 결과물 9건입니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parkh37t.github.io/portfolio/ax.html">
-<meta property="og:title" content="업무를 AI 에이전트로 다시 만든 결과물 10건 — 박재하 AX 레퍼런스">
-<meta property="og:description" content="경영관리, 기획·설계, 제안, 조직 운영 네 영역에서 본부 업무를 AI 에이전트로 바꾼 결과물 10건.">
+<meta property="og:title" content="AI 에이전트로 직접 만든 업무 시스템 9건 — 박재하 AX 레퍼런스">
+<meta property="og:description" content="경영관리, 기획·설계, 제안, 조직 운영 네 영역의 업무를 직접 설계하여 AI 에이전트로 구현한 결과물 9건.">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/noto-sans-kr.css">
+<link rel="stylesheet" href="assets/editorial-fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 
-<header class="bar">
-  <div class="wrap">
-    <a href="index.html">←&nbsp;&nbsp;포트폴리오로 돌아가기</a>
-    <span>AX 레퍼런스</span>
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="index.html" aria-label="박재하 Jaeha Park — 포트폴리오 메인">
+      <span class="brand__name">박재하</span>
+      <span class="brand__en">JAEHA PARK</span>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <img class="brand__logo" src="assets/clubschool-246.webp" width="102" height="24" alt="clubschool">
+    </a>
+    <div class="nav__end">
+      <nav class="menu" id="menu" aria-label="주요 메뉴">
+      <a href="ax.html" aria-current="page">01  AI·AX</a>
+      <a href="index.html#projects">02  주요 프로젝트</a>
+      <a href="index.html#career">03  경력</a>
+      <a href="index.html#contact">04  연락</a>
+      </nav>
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-set-theme="light">라이트</button>
+        <button type="button" class="switch" role="switch" aria-checked="false" aria-label="다크 모드" data-toggle-theme></button>
+        <button type="button" data-set-theme="dark">다크</button>
+      </div>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-<section class="intro intro--hub" data-sec>
-  <div class="wrap">
-    <span class="tag">Claude Code · AI 에이전트로 직접 제작</span>
-    <h1>업무를 AI 에이전트로 다시 만든 <br>결과물 10건</h1>
-    <p class="intro__lead">경영관리, 기획·설계, 제안, 조직 운영 네 영역에서 본부 업무를 AI 에이전트로 바꾼 결과물임. 각 결과물은 실제 업무에 쓰거나 시연한 화면이며, 고객사명·금액·주소는 가렸음.</p>
-    <div class="summary">
-      <div><b>10건</b><strong>직접 만든 AX 결과물</strong><span>이 페이지 기준</span></div>
-      <div><b>4개</b><strong>적용 업무 영역</strong><span>경영관리·기획설계·제안·조직</span></div>
-      <div><b>1,428본</b><strong>AI로 만든 UI설계서</strong><span>공공 조달 플랫폼 재구축</span></div>
-      <div><b>19종</b><strong>업무용 Claude 스킬</strong><span>플러그인 2종 별도</span></div>
-    </div>
+<section class="pagehead" data-sec>
+  <div class="mast"><a href="index.html">← 포트폴리오 메인</a><span>PORTFOLIO / AX 레퍼런스</span><span>SEOUL · KST</span></div>
+  <div class="pagehead__body">
+    <p class="kicker"><span>AX 레퍼런스</span><span>Claude Code · AI 에이전트로 직접 제작</span></p>
+    <h1>AI 에이전트로 직접 만든<br>업무 시스템 9건</h1>
+    <p class="pagehead__lead">경영관리, 기획·설계, 제안, 조직 운영 네 영역의 업무를 직접 설계하여 AI 에이전트로 구현한 결과물입니다.</p>
+  </div>
+  <div class="stats stats--4">
+    <div><b>9건</b><strong>직접 만든 AX 결과물</strong><small>이 페이지 기준</small></div>
+    <div><b>4개</b><strong>적용 업무 영역</strong><small>경영관리·기획설계·제안·조직</small></div>
+    <div><b>22개</b><strong>서브에이전트</strong><small>AI 운영체제 구성</small></div>
+    <div><b>19종</b><strong>업무용 Claude 스킬</strong><small>플러그인 2종 별도</small></div>
   </div>
 </section>
 
-<section class="timeline" data-sec>
-  <div class="wrap">
-    <div class="kicker kicker--sm"><span>만들어 온 순서</span><h2>대시보드 하나에서 시작해 본부 운영 전체로 넓혔습니다.</h2></div>
-    <ol class="steps">
-      <li><b>2025.09</b><span>인력·프로젝트 대시보드</span></li>
-      <li><b>2026.02</b><span>매출·손익 관리</span></li>
-      <li><b>2026.06</b><span>AI OS·지식베이스</span></li>
-      <li><b>2026.08</b><span>AI 화면설계 콘솔·UI설계서</span></li>
-      <li><b>2026.09</b><span>제안 워크스페이스·AI 기획 에이전트</span></li>
-      <li><b>2026.10</b><span>AX Office·제안서 스킬</span></li>
-      <li><b>2026.12</b><span>손익 시스템 운영·2027 사업계획</span></li>
+<section class="built band" aria-labelledby="built" data-sec>
+  <div class="col">
+    <div class="kicker"><span>만들어 온 순서</span></div>
+    <h2 class="built__title" id="built">대시보드 하나에서 시작해 조직 운영 전체로 넓혔습니다.</h2>
+    <ol class="flow">
+        <li><span class="flow__when">2025.09</span><span class="flow__what">인력·프로젝트 대시보드</span></li>
+        <li><span class="flow__when">2026.02</span><span class="flow__what">매출·손익 관리</span></li>
+        <li><span class="flow__when">2026.06</span><span class="flow__what">AI OS·지식베이스</span></li>
+        <li><span class="flow__when">2026.08</span><span class="flow__what">AI 화면설계 콘솔</span></li>
+        <li><span class="flow__when">2026.09</span><span class="flow__what">제안 워크스페이스·AI 기획 에이전트</span></li>
+        <li><span class="flow__when">2026.10</span><span class="flow__what">AX Office·제안서 스킬</span></li>
+        <li><span class="flow__when">2026.12</span><span class="flow__what">손익 시스템 운영·2027 사업계획</span></li>
     </ol>
-    <p class="fine">시점은 저장소 기록 기준이며, 이후 계속 고쳐 쓰고 있음.</p>
+    <p class="built__note">시점은 저장소 기록 기준이며, 이후에도 계속 고쳐 쓰고 있습니다.</p>
   </div>
 </section>
 
-<section class="area" id="management" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>01</b><h2>경영관리</h2><p>본부의 손익과 계획을 엑셀 대신 시스템으로 관리합니다.</p></div>
-    <div class="results">
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-pl-cost-1568.webp" srcset="assets/ax-pl-cost-800.webp 800w, assets/ax-pl-cost-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="본부 손익 및 프로젝트 관리 — 코스트 대시보드 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>01</b><span class="tag tag--soft tag--sm">운영 중</span></div>
-          <h3>본부 손익 및 프로젝트 관리</h3>
-          <p>본부의 손익, 프로젝트, 인력, 보고를 한 화면에서 관리하는 웹 시스템임.</p>
-          <ul class="dash">
-            <li>결산 엑셀을 올리면 해당 월이 예측에서 실적으로 바뀜</li>
-            <li>마진 기준으로 프로젝트를 양호·주의·경고·적자로 판정</li>
-            <li>월간회의 자료와 임원보고 PPTX를 자동 생성</li>
-          </ul>
-          <a class="more" href="ax-pl.html"><span>화면과 프로세스 보기</span><span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-plan-2027-1568.webp" srcset="assets/ax-plan-2027-800.webp 800w, assets/ax-plan-2027-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="2027 사업계획 시뮬레이터 표지 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>02</b><span class="tag tag--soft tag--sm">사업계획</span></div>
-          <h3>2027 사업계획 시뮬레이터</h3>
-          <p>결산·진단·목표·전략·조직 순서로 사업계획을 보여 주는 화면이며, PC와 모바일에서 모두 열림.</p>
-          <ul class="dash">
-            <li>프로젝트·영업 리스트를 체크하거나 금액을 고치면 손익이 바로 바뀜</li>
-            <li>매출·비용·영업이익과 월별 추이를 즉시 다시 계산</li>
-            <li>화면마다 근거 자료를 펼쳐 볼 수 있음</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+<section class="sec sec--sub area band" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">01</p><p class="label">경영관리</p></div>
+      <h2 class="sec__title">엑셀로 하던 손익·계획 관리를<br>시스템으로 만들었습니다.</h2>
+    </header>
+
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>01</b><span>운영 중</span></p>
+        <p class="label result__sub">실사용 시스템</p>
+        <h3>손익 및 프로젝트 관리</h3>
+        <p class="result__lead">조직의 손익, 프로젝트, 인력, 보고를 한 화면에서 관리하는 웹 시스템입니다.</p>
+        <ul class="points">
+          <li>결산 엑셀을 올리면 해당 월이 예측에서 실적으로 바뀝니다</li>
+          <li>마진 기준으로 프로젝트를 양호·주의·경고·적자로 판정</li>
+          <li>월간회의 자료와 임원보고 PPTX를 자동 생성</li>
+        </ul>
+        <a class="go" href="ax-pl.html">화면과 프로세스 보기  →</a>
+      </div>
+      <figure class="result__side">
+        <div class="shot"><img src="assets/ax-pl-cost-1568.webp" srcset="assets/ax-pl-cost-800.webp 800w, assets/ax-pl-cost-1568.webp 1568w" sizes="(min-width:1180px) 460px, (min-width:720px) 40vw, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="손익 및 프로젝트 관리 — 코스트 대시보드 화면"></div>
+        <figcaption class="cap">직접 설계하여 AI 에이전트로 구현한 화면</figcaption>
+      </figure>
+    </article>
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>02</b><span>사업계획</span></p>
+        <p class="label result__sub">시뮬레이터</p>
+        <h3>2027 사업계획 시뮬레이터</h3>
+        <p class="result__lead">결산·진단·목표·전략·조직 순서로 사업계획을 보여 주는 화면이며, PC와 모바일에서 모두 열립니다.</p>
+        <ul class="points">
+          <li>프로젝트·영업 리스트를 체크하거나 금액을 고치면 손익이 바로 바뀝니다</li>
+          <li>매출·비용·영업이익과 월별 추이를 즉시 다시 계산</li>
+          <li>화면마다 근거 자료를 펼쳐 볼 수 있습니다</li>
+        </ul>
+      </div>
+      <figure class="result__side">
+        <div class="shot"><img src="assets/ax-plan-2027-1568.webp" srcset="assets/ax-plan-2027-800.webp 800w, assets/ax-plan-2027-1568.webp 1568w" sizes="(min-width:1180px) 460px, (min-width:720px) 40vw, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="2027 사업계획 시뮬레이터 표지 화면"></div>
+        <figcaption class="cap">직접 설계하여 AI 에이전트로 구현한 화면</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
-<section class="area" id="planning" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>02</b><h2>기획·설계</h2><p>요구사항에서 화면설계서까지 AI가 만들고 사람이 검토합니다.</p></div>
-    <div class="results">
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-spec-agent-1568.webp" srcset="assets/ax-spec-agent-800.webp 800w, assets/ax-spec-agent-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="AI 기획 에이전트 — 화면명세와 HTML 목업 작업 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>03</b><span class="tag tag--soft tag--sm">AI 기획 에이전트</span></div>
-          <h3>요구사항 → 화면설계서 자동 생성</h3>
-          <p>요구사항정의서·IA·정책·AS-IS 분석서를 넣으면 화면명세와 동작하는 HTML 목업을 만드는 작업 공간임.</p>
-          <ul class="dash">
-            <li>요구사항 → IA → 기능 → 화면 ID를 끝까지 추적</li>
-            <li>명세·구조·실행 3단계 자동 검증 후 사람이 승인</li>
-            <li>실측: 화면명세 생성 87초, 검증 14건 전부 통과 (2026.10)</li>
-          </ul>
-        </div>
-      </article>
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-console-1568.webp" srcset="assets/ax-console-800.webp 800w, assets/ax-console-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="금융지주 홈페이지 재구축 기획 콘솔 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>04</b><span class="tag tag--soft tag--sm">AI 화면설계 콘솔</span></div>
-          <h3>금융지주 홈페이지 재구축 기획 콘솔</h3>
-          <p>금융지주(B○○) 홈페이지 재구축 제안을 위해 만든 기획·디자인 에이전트 시연 콘솔임.</p>
-          <ul class="dash">
-            <li>기획 Mockup과 사양서 9종, 완성 디자인 10종 렌더</li>
-            <li>html-lint · Playwright · 전수 검사 3중 검증</li>
-            <li>인터넷 없이 여는 단일 HTML 파일(644KB)로도 제공</li>
-          </ul>
-        </div>
-      </article>
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-storyboard-1568.webp" srcset="assets/ax-storyboard-800.webp 800w, assets/ax-storyboard-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="UI설계서 HTML 스토리보드 통합 인덱스 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>05</b><span class="tag tag--soft tag--sm">대량 생성</span></div>
-          <h3>UI설계서 1,428본 HTML 스토리보드</h3>
-          <p>공공 조달 플랫폼(S○○) 재구축의 전체 UI설계서를 AI로 HTML 스토리보드로 작성한 통합 인덱스임.</p>
-          <ul class="dash">
-            <li>관리자 570 · 수요자 473 · 공급자 371 · 공통 14본</li>
-            <li>화면마다 요구사항 ID·디스크립션·CASE 전환 포함</li>
-            <li>포털별·기능별로 찾아보는 통합 인덱스 제공</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+<section class="sec sec--sub area band" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">02</p><p class="label">기획·설계</p></div>
+      <h2 class="sec__title">화면설계서를 AI가 만들고 사람이<br>검토하는 과정을 설계했습니다.</h2>
+    </header>
+
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>03</b><span>AI 기획 에이전트</span></p>
+        <p class="label result__sub">요구사항 → 화면설계서 자동 생성</p>
+        <h3>AI 기획 에이전트</h3>
+        <p class="result__lead">요구사항정의서·IA·정책·AS-IS 분석서를 넣으면 화면명세와 동작하는 HTML 목업을 만드는 작업 공간입니다.</p>
+        <ul class="points">
+          <li>요구사항 → IA → 기능 → 화면 ID를 끝까지 추적</li>
+          <li>명세·구조·실행 3단계 자동 검증 후 사람이 승인</li>
+          <li>실측: 화면명세 생성 87초, 검증 14건 전부 통과 (2026.10)</li>
+        </ul>
+      </div>
+      <figure class="result__side">
+        <div class="shot"><img src="assets/ax-spec-agent-1568.webp" srcset="assets/ax-spec-agent-800.webp 800w, assets/ax-spec-agent-1568.webp 1568w" sizes="(min-width:1180px) 460px, (min-width:720px) 40vw, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="AI 기획 에이전트 — 화면명세와 HTML 목업 작업 화면"></div>
+        <figcaption class="cap">직접 설계하여 AI 에이전트로 구현한 화면</figcaption>
+      </figure>
+    </article>
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>04</b><span>AI 화면설계 콘솔</span></p>
+        <p class="label result__sub">금융지주 홈페이지 재구축 기획 콘솔</p>
+        <h3>AI 화면설계 콘솔</h3>
+        <p class="result__lead">B○○금융지주 홈페이지 재구축 제안을 위해 만든 기획·디자인 에이전트 시연 콘솔입니다.</p>
+        <ul class="points">
+          <li>기획 Mockup과 사양서 9종, 완성 디자인 10종 렌더</li>
+          <li>html-lint · Playwright · 전수 검사 3중 검증</li>
+          <li>인터넷 없이 여는 단일 HTML 파일(644KB)로도 제공</li>
+        </ul>
+      </div>
+      <figure class="result__side">
+        <div class="shot"><img src="assets/ax-console-1568.webp" srcset="assets/ax-console-800.webp 800w, assets/ax-console-1568.webp 1568w" sizes="(min-width:1180px) 460px, (min-width:720px) 40vw, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="금융지주 홈페이지 재구축 기획 콘솔 화면"></div>
+        <figcaption class="cap">직접 설계하여 AI 에이전트로 구현한 화면</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
-<section class="area" id="proposal" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>03</b><h2>제안</h2><p>RFP를 받은 날부터 근거를 쌓아 제안서를 만듭니다.</p></div>
-    <div class="results">
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-proposal-lab-1568.webp" srcset="assets/ax-proposal-lab-800.webp 800w, assets/ax-proposal-lab-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="Proposal Lab — 제안의 출발점을 모으는 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>06</b><span class="tag tag--soft tag--sm">제안 워크스페이스</span></div>
-          <h3>W○○○○ Proposal Lab</h3>
-          <p>RFP와 회의록을 브라우저에서 읽어 요구사항·목표·제약·확인 질문 후보를 원문 위치와 함께 정리하는 화면임.</p>
-          <ul class="dash">
-            <li>파일을 외부 서버로 보내지 않고 브라우저에서 분석</li>
-            <li>맥락 → 시장·벤치마킹 → 전략 → 제안서 구성 4단계 설계</li>
-            <li>분석 결과를 독립 HTML 보고서·PDF로 저장</li>
-          </ul>
-        </div>
-      </article>
-      <article class="result">
-        <div class="result__map" role="img" aria-label="구성: 분석 — PPTX 593장, PDF 176쪽, DOCX 2건 / 스킬 — 기획·전략, 시각 규격, 검수 루브릭, 통합 / 산출 — PPTX 템플릿 12종, ChatGPT용 지식 파일">
-          <ul aria-hidden="true"><li class="tag">분석</li><li class="tag tag--plain">PPTX 593장</li><li class="tag tag--plain">PDF 176쪽</li><li class="tag tag--plain">DOCX 2건</li></ul>
-          <ul aria-hidden="true"><li class="tag">스킬</li><li class="tag tag--plain">기획·전략</li><li class="tag tag--plain">시각 규격</li><li class="tag tag--plain">검수 루브릭</li><li class="tag tag--plain">통합</li></ul>
-          <ul aria-hidden="true"><li class="tag">산출</li><li class="tag tag--plain">PPTX 템플릿 12종</li><li class="tag tag--plain">ChatGPT용 지식 파일</li></ul>
-        </div>
-        <div class="result__body">
-          <div class="result__no"><b>07</b><span class="tag tag--soft tag--sm">제안서 스킬</span></div>
-          <h3>와○○ 제안서 제작 스킬</h3>
-          <p>기존 제안서를 분석해 구성·도식·레이아웃 규칙을 스킬로 만들고, ChatGPT용 묶음으로도 정리함.</p>
-          <ul class="dash">
-            <li>제안서 기획·시각·검수·통합 스킬 4종으로 운영</li>
-            <li>검수는 필수 게이트와 100점 루브릭 기준</li>
-            <li>Claude와 ChatGPT 양쪽에서 같은 방식으로 사용</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+<section class="sec sec--sub area band" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">03</p><p class="label">제안</p></div>
+      <h2 class="sec__title">RFP 분석부터 제안서 작성까지<br>AI로 지원하는 도구를 만들었습니다.</h2>
+    </header>
+
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>05</b><span>제안 워크스페이스</span></p>
+        <p class="label result__sub">W○○○○ Proposal Lab</p>
+        <h3>제안 워크스페이스</h3>
+        <p class="result__lead">RFP와 회의록을 브라우저에서 읽어 요구사항·목표·제약·확인 질문 후보를 원문 위치와 함께 정리하는 화면입니다.</p>
+        <ul class="points">
+          <li>파일을 외부 서버로 보내지 않고 브라우저에서 분석</li>
+          <li>맥락 → 시장·벤치마킹 → 전략 → 제안서 구성 4단계 설계</li>
+          <li>분석 결과를 독립 HTML 보고서·PDF로 저장</li>
+        </ul>
+      </div>
+      <figure class="result__side">
+        <div class="shot"><img src="assets/ax-proposal-lab-1568.webp" srcset="assets/ax-proposal-lab-800.webp 800w, assets/ax-proposal-lab-1568.webp 1568w" sizes="(min-width:1180px) 460px, (min-width:720px) 40vw, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="Proposal Lab — 제안의 출발점을 모으는 화면"></div>
+        <figcaption class="cap">직접 설계하여 AI 에이전트로 구현한 화면</figcaption>
+      </figure>
+    </article>
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>06</b><span>제안서 스킬</span></p>
+        <p class="label result__sub">와○○ 제안서 제작 스킬</p>
+        <h3>제안서 제작 스킬</h3>
+        <p class="result__lead">기존 제안서를 분석해 구성·도식·레이아웃 규칙을 스킬로 만들고, ChatGPT용 묶음으로도 정리했습니다.</p>
+        <ul class="points">
+          <li>제안서 기획·시각·검수·통합 스킬 4종으로 운영</li>
+          <li>검수는 필수 게이트와 100점 루브릭 기준</li>
+          <li>Claude와 ChatGPT 양쪽에서 같은 방식으로 사용</li>
+        </ul>
+      </div>
+      <div class="result__side result__side--map" role="img" aria-label="스킬을 만든 흐름: 분석 — PPTX 593장, PDF 176쪽, DOCX 2건 / 스킬 — 기획·전략, 시각 규격, 검수 루브릭, 통합 / 산출 — PPTX 템플릿 12종, ChatGPT용 지식 파일">
+        <p class="label">스킬을 만든 흐름</p>
+        <div class="map"><div><span>분석 →</span><p>PPTX 593장</p><p>PDF 176쪽</p><p>DOCX 2건</p></div><div><span>스킬 →</span><p>기획·전략</p><p>시각 규격</p><p>검수 루브릭</p><p>통합</p></div><div><span>산출</span><p>PPTX 템플릿 12종</p><p>ChatGPT용 지식 파일</p></div></div>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="area" id="organization" data-sec>
-  <div class="wrap">
-    <div class="area__head"><b>04</b><h2>조직 운영</h2><p>AI 에이전트가 팀처럼 일하는 구조를 만들었습니다.</p></div>
-    <div class="results">
-      <article class="result">
-        <div class="result__shot"><img src="assets/ax-office-1568.webp" srcset="assets/ax-office-800.webp 800w, assets/ax-office-1568.webp 1568w" sizes="(min-width:1024px) 588px, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="AX Office — AI 에이전트 가상 사무실 화면"></div>
-        <div class="result__body">
-          <div class="result__no"><b>08</b><span class="tag tag--soft tag--sm">W○○○○ AX Office</span></div>
-          <h3>AI 에이전트 가상 사무실</h3>
-          <p>영업·기획·디자인·퍼블리싱 등 12명의 AI 에이전트가 한 사무실에서 단계별로 일하는 화면임.</p>
-          <ul class="dash">
-            <li>영업/평가 → 기획 → 디자인 → 구현 → 검증/배포 → 그로스 6개 게이트</li>
-            <li>지시 콘솔로 과제를 맡기고, 사장실에서 게이트를 최종 승인</li>
-            <li>웹 화면 · 로컬 서버 · 설치형 데스크톱 앱으로 구성</li>
-          </ul>
-        </div>
-      </article>
-      <article class="result">
-        <div class="result__map" role="img" aria-label="구성: RFP, 제안, 기획, 디자인, 퍼블리싱, 개발, QA, 납품 / 구성 — 서브에이전트 22개, 슬래시 커맨드, GoldWiki 지식베이스">
-          <ul aria-hidden="true"><li class="tag">RFP</li><li class="tag tag--plain">제안</li><li class="tag tag--plain">기획</li><li class="tag tag--plain">디자인</li><li class="tag tag--plain">퍼블리싱</li><li class="tag tag--plain">개발</li><li class="tag tag--plain">QA</li><li class="tag tag--plain">납품</li></ul>
-          <ul aria-hidden="true"><li class="tag">구성</li><li class="tag tag--plain">서브에이전트 22개</li><li class="tag tag--plain">슬래시 커맨드</li><li class="tag tag--plain">GoldWiki 지식베이스</li></ul>
-        </div>
-        <div class="result__body">
-          <div class="result__no"><b>09</b><span class="tag tag--soft tag--sm">AI 운영체제</span></div>
-          <h3>ClubSchool AI OS · GoldWiki</h3>
-          <p>Claude Code를 RFP 분석부터 납품까지 수행하는 AI 컨설팅 조직으로 바꾸는 운영체제임.</p>
-          <ul class="dash">
-            <li>단계별 전문 에이전트와 워크플로·템플릿을 한 번에 설치</li>
-            <li>지식베이스(GoldWiki)로 산출물 기준을 공유</li>
-            <li>이후 AX Office의 기반이 됨</li>
-          </ul>
-        </div>
-      </article>
-      <article class="result">
-        <div class="result__map" role="img" aria-label="구성: 경영관리 — 사업계획, 가동률·M/M, 월간보고, 임원보고 문체 / 제안 — RFP 분석, 요구사항(RDD/RTM), 고객 여정, 제안서 제작 / 구현 — Figma 시안, 바이브 코딩 / 플러그인 — SI 수명주기 9단계, AI 팀 12명">
-          <ul aria-hidden="true"><li class="tag">경영관리</li><li class="tag tag--plain">사업계획</li><li class="tag tag--plain">가동률·M/M</li><li class="tag tag--plain">월간보고</li><li class="tag tag--plain">임원보고 문체</li></ul>
-          <ul aria-hidden="true"><li class="tag">제안</li><li class="tag tag--plain">RFP 분석</li><li class="tag tag--plain">요구사항(RDD/RTM)</li><li class="tag tag--plain">고객 여정</li><li class="tag tag--plain">제안서 제작</li></ul>
-          <ul aria-hidden="true"><li class="tag">구현</li><li class="tag tag--plain">Figma 시안</li><li class="tag tag--plain">바이브 코딩</li></ul>
-          <ul aria-hidden="true"><li class="tag">플러그인</li><li class="tag tag--plain">SI 수명주기 9단계</li><li class="tag tag--plain">AI 팀 12명</li></ul>
-        </div>
-        <div class="result__body">
-          <div class="result__no"><b>10</b><span class="tag tag--soft tag--sm">스킬 라이브러리</span></div>
-          <h3>업무용 Claude 스킬·에이전트</h3>
-          <p>본부 업무를 반복 가능한 스킬로 만들어 쓰는 라이브러리임.</p>
-          <ul class="dash">
-            <li>업무용 스킬 19종 + 플러그인 2종</li>
-            <li>SI 수명주기 오케스트레이터: RFP부터 통합테스트까지 단계 게이트</li>
-            <li>모든 스킬이 "결론 먼저·근거 표기" 문체 규칙을 공유</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+<section class="sec sec--sub area area--last band" data-sec>
+  <div class="col">
+    <header class="sec__head">
+      <div class="sec__id"><p class="sec__no">04</p><p class="label">조직 운영</p></div>
+      <h2 class="sec__title">AI 에이전트가 팀처럼<br>일하는 구조를 만들었습니다.</h2>
+    </header>
+
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>07</b><span>AI 가상 사무실</span></p>
+        <p class="label result__sub">W○○○○ AX Office</p>
+        <h3>AX Office</h3>
+        <p class="result__lead">영업·기획·디자인 등 12명의 AI 에이전트가 한 사무실에서 단계별로 일하는 화면입니다.</p>
+        <ul class="points">
+          <li>영업/평가 → 기획 → 디자인 → 구현 → 검증/배포 → 그로스 6개 게이트</li>
+          <li>지시 콘솔로 과제를 맡기고, 사장실에서 게이트를 최종 승인</li>
+          <li>웹 화면 · 로컬 서버 · 설치형 데스크톱 앱으로 구성</li>
+        </ul>
+      </div>
+      <figure class="result__side">
+        <div class="shot"><img src="assets/ax-office-1568.webp" srcset="assets/ax-office-800.webp 800w, assets/ax-office-1568.webp 1568w" sizes="(min-width:1180px) 460px, (min-width:720px) 40vw, 92vw" width="1568" height="744" loading="lazy" decoding="async" alt="AX Office — AI 에이전트 가상 사무실 화면"></div>
+        <figcaption class="cap">직접 설계하여 AI 에이전트로 구현한 화면</figcaption>
+      </figure>
+    </article>
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>08</b><span>AI 운영체제</span></p>
+        <p class="label result__sub">ClubSchool AI OS · GoldWiki</p>
+        <h3>AI 운영체제</h3>
+        <p class="result__lead">Claude Code를 RFP 분석부터 납품까지 수행하는 AI 컨설팅 조직으로 바꾸는 운영체제입니다.</p>
+        <ul class="points">
+          <li>단계별 전문 에이전트와 워크플로·템플릿을 한 번에 설치</li>
+          <li>지식베이스(GoldWiki)로 산출물 기준을 공유</li>
+          <li>이후 AX Office의 기반이 됐습니다</li>
+        </ul>
+      </div>
+      <div class="result__side result__side--map" role="img" aria-label="수행 단계: RFP, 제안, 기획, 디자인, 개발, QA, 납품 / 구성 — 서브에이전트 22개, 도구 — 슬래시 커맨드, 지식 — GoldWiki 지식베이스">
+        <p class="label">수행 단계</p>
+        <p class="map__line">RFP → 제안 → 기획 → 디자인<br>→ 개발 → QA → 납품</p>
+        <div class="map"><div><span>구성</span><p>서브에이전트 22개</p></div><div><span>도구</span><p>슬래시 커맨드</p></div><div><span>지식</span><p>GoldWiki 지식베이스</p></div></div>
+      </div>
+    </article>
+    <article class="result">
+      <div class="result__text">
+        <p class="result__no"><b>09</b><span>스킬 라이브러리</span></p>
+        <p class="label result__sub">업무용 Claude 스킬·에이전트</p>
+        <h3>스킬 라이브러리</h3>
+        <p class="result__lead">업무를 반복 가능한 스킬로 만들어 쓰는 라이브러리입니다.</p>
+        <ul class="points">
+          <li>업무용 스킬 19종 + 플러그인 2종</li>
+          <li>SI 수명주기 오케스트레이터: RFP부터 통합테스트까지 단계 게이트</li>
+          <li>모든 스킬이 “결론 먼저·근거 표기” 문체 규칙을 공유</li>
+        </ul>
+      </div>
+      <div class="result__side result__side--map" role="img" aria-label="스킬 구성: 경영관리 — 사업계획, 가동률·M/M, 월간보고, 임원보고 문체 / 제안 — RFP 분석, 요구사항(RDD/RTM), 고객 여정, 제안서 제작 / 구현 — Figma 시안, 바이브 코딩 / 플러그인 — SI 수명주기 9단계, AI 팀 12명">
+        <p class="label">스킬 구성</p>
+        <div class="map"><div><span>경영관리</span><p>사업계획</p><p>가동률·M/M</p><p>월간보고</p><p>임원보고 문체</p></div><div><span>제안</span><p>RFP 분석</p><p>요구사항(RDD/RTM)</p><p>고객 여정</p><p>제안서 제작</p></div></div>
+        <div class="map"><div><span>구현</span><p>Figma 시안</p><p>바이브 코딩</p></div><div><span>플러그인</span><p>SI 수명주기 9단계</p><p>AI 팀 12명</p></div></div>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="notice-sec" data-sec>
-  <div class="wrap">
-    <p class="notice">화면 속 고객사명은 첫 글자만 남겼고, 금액·인원·비율은 ● 기호로 가렸음. 시스템과 데모의 주소는 공개하지 않음.</p>
-  </div>
+<section class="band pager-band" aria-label="다른 페이지" data-sec>
+  <div class="col pager"><a href="index.html">←  포트폴리오 메인</a><a href="ax-pl.html">AX 레퍼런스 01 보기  →</a></div>
 </section>
 
 </main>
 
-<footer class="endbar">
-  <div class="wrap">
-    <a href="index.html">←&nbsp;&nbsp;포트폴리오 메인으로</a>
-    <span>© 2026 박재하</span>
-  </div>
+<footer class="foot">
+  <div class="foot__in"><span>© 2026 박재하</span><span>SEOUL · KST</span><span>Claude로 기획 → 설계 → 개발</span></div>
 </footer>
-
 </body>
 </html>
