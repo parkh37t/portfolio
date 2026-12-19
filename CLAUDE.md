@@ -64,10 +64,11 @@ The Figma copy shows client names unmasked; the site masks them per the
 content convention below. The archive holds 37 projects and the hub 9
 results, as in the frames (the storyboard result was dropped).
 
-**`www.figma.com` is blocked by this environment's proxy** (asset and
-screenshot URLs 403), whatever older notes say. Use `get_screenshot` with
-`enableBase64Response: true` to see frames; every image in the set already
-exists in `assets/`.
+**Figma images:** `download_assets` gives a node's original image as a
+`www.figma.com` URL; that host was added to the Default environment's
+allowlist on 2026-12-19 (it was blocked before). If it is ever blocked again,
+`get_screenshot` with `enableBase64Response: true` still shows frames, but
+only at 1× — too soft to ship as a screenshot.
 
 Two translation rules learned matching it:
 
