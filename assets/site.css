@@ -684,3 +684,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
 }
 @media print{.nav,.burger{display:none}}
 .nav__end{display:flex;align-items:center;gap:36px}
+
+/* wide screens: the top band (nav, hero, figures) and the subpage heads and
+   footer stop at the 1440 frame and centre, instead of stretching edge to edge */
+.nav__in,.hero,.figures,.pagehead,.foot{max-width:1440px;margin-inline:auto}
