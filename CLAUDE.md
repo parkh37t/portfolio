@@ -13,7 +13,8 @@ index.html      메인 포트폴리오 (반응형)
 ax.html         AX 레퍼런스 허브 — AI 에이전트로 만든 결과물 9건
 ax-pl.html      AX 레퍼런스 01 — 본부 손익 및 프로젝트 관리 (화면·프로세스)
 archive.html    프로젝트 아카이브 37건 (2000–2027)
-resume.html     A4 인쇄용 이력서 (2페이지)
+resume.html     A4 인쇄용 이력서 (2페이지) — no longer linked from the site
+assets/jaeha-park-resume-202612.pdf  the résumé PDF every "이력서 PDF ↓" link downloads
 assets/site.css         shared styles + colour tokens for every page but the resume
 assets/site.js          shared behaviour (back-to-top button), loaded with defer
 assets/noto-sans-kr.css Noto Sans KR @font-face (one woff2 per unicode subset)
@@ -94,8 +95,8 @@ first character kept, the rest `○`, generic words left as they are (기○은�
 메○○화재, D○손해보험, K○, 롯○면세점, L○ C○○); the current employer is 와○○ /
 W○○○○. Former employers (대림, 아이온커뮤니케이션즈, 인디게이트·지지피) stay
 unmasked, as in the main page's career list. Amounts, head counts and ratios in
-screenshots are `●`. Keep new copy and screenshots the same way. (resume.html
-predates this and still uses full names; it is the document sent on request.)
+screenshots are `●`. Keep new copy and screenshots the same way. (The résumé PDF in assets/ and resume.html
+predate this and use full names; the PDF is what visitors download.)
 
 ## Themes (dark / light)
 
