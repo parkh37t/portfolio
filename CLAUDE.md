@@ -18,7 +18,7 @@ assets/site.css         shared styles + colour tokens for every page but the res
 assets/site.js          shared behaviour (back-to-top button), loaded with defer
 assets/noto-sans-kr.css Noto Sans KR @font-face (one woff2 per unicode subset)
 assets/pretendard.css   Pretendard @font-face, used by the resume
-assets/editorial-fonts.css IBM Plex Mono / Inter / Instrument Serif (latin subsets)
+assets/editorial-fonts.css IBM Plex Mono / Inter / Instrument Serif / Nunito (latin subsets)
 assets/favicon-64.png, apple-touch-icon-180.png  clubschool "cs" tab icon, cut from clubschool-246.webp
 assets/         fonts, images, scripts
 .nojekyll       tells Pages to serve the tree as-is
@@ -29,7 +29,7 @@ There are two generations of page:
 
 - **index.html, ax.html, ax-pl.html, archive.html** — plain HTML +
   `assets/site.css` + `assets/site.js`, no runtime, no inline colours. Built
-  from the Figma editorial set (below), each page with desktop, tablet and
+  from the Figma brand set B (below), each page with desktop, tablet and
   phone frames. Copy lives in the markup; layout and components live in
   `site.css`.
 - **resume.html** — the older Claude Design export, unbundled. Print-only A4,
@@ -42,27 +42,37 @@ There are two generations of page:
 ## Design source (Figma)
 
 The current design is the Figma file `8YEkjKO8ZmNOWwRcGXxyUt`, section
-"[NEW] 에디토리얼 세트 — 메인 + 서브 3종" (node `82:3371`), rebuilt in
-December 2026. Each page has light and dark frames at four widths:
+"[NEW] 클럽스쿨 브랜드 세트 B · 열정 노트안 — 메인 + 서브 3종" (node `159:739`),
+shipped 2026-12-20. It replaced the editorial set (`82:3371`): the sub pages
+keep the editorial layout in the new colours, the main page is recomposed.
+Frames, light / dark:
 
-| page | 1440 light / dark | 834 tablet light / dark | 390 phone light / dark |
+| page | 1440 | 834 tablet | 390 phone |
 | --- | --- | --- | --- |
-| index.html | `63:1006` / `65:840` | `87:739` / `87:2901` | `83:739` / `85:1353` |
-| ax.html | `79:739` / `82:2029` | `87:1154` / `87:3316` | `84:739` / `85:1724` |
-| ax-pl.html | `80:739` / `82:2450` | `87:1589` / `87:3741` | `85:739` / `85:2120` |
-| archive.html | `81:739` / `82:2661` | `87:1804` / `87:3956` | `85:945` / `85:2327` |
+| index.html | `150:740` / `150:1368` | `159:7008` / `159:7431` | `159:4356` / `159:4732` |
+| ax.html | `159:1908` / `159:3132` | `159:7854` / `159:8252` | `159:5108` / `159:5478` |
+| ax-pl.html | `159:2302` / `159:3526` | `159:8650` / `159:8861` | `159:5848` / `159:6053` |
+| archive.html | `159:2509` / `159:3733` | `159:9072` / `159:9615` | `159:6258` / `159:6633` |
 
-There is also a 1180 tablet-landscape main frame (`92:749`). The editorial
-look: centred 952px column at 1440 (80px gutters), section covers "01 · 02 ·
-03 · 04", mono (IBM Plex Mono) labels, Inter numerals, Instrument Serif
-italic motto. `site.css` breakpoints: ≤1439, ≤1279, ≤1179 (tablet: hamburger
-menu toggled by `site.js`), ≤719 (phone: centred single column, flows turn
-vertical). The theme toggle is one switch (`[data-toggle-theme]`,
+There is also a 1180 main frame (`159:10158`, light only), laid out like the
+tablet. Look: centred 952px column at 1440 (80px gutters), mono (IBM Plex
+Mono) labels, Noto Sans KR Bold titles, Nunito ExtraBold for big figures and
+the outlined section numerals, Instrument Serif italic motto. `site.css`
+breakpoints: ≤1439, ≤1279, ≤1179 (tablet: hamburger menu toggled by
+`site.js`), ≤719 (phone: centred single column), and **≥1360 for the 1440
+main-page composition** (`.home`): headline beside the "열정 노트" sticky-note
+board, the hero infographic (`.infog`), career strip, tilted career band
+(`.marquee`), blue figures band, outlined section numerals on a 4px accent
+rule, the dark AX structure card (`.axmap`), case cards (`.case`), the orange
+contact band (`.reach`) and the deep footer. Below 1360 the main page follows
+the 1180/834 frames (`.schema` instead of the infographic, tablet board below
+the buttons); on phones the board becomes the AX/PI/UX keyword cards and the
+career strip a list. The theme toggle is one switch (`[data-toggle-theme]`,
 `role="switch"`).
 
-The Figma copy shows client names unmasked; the site masks them per the
-content convention below. The archive holds 37 projects and the hub 9
-results, as in the frames (the storyboard result was dropped).
+The Figma copy shows client names unmasked (IBK기업은행, 와일리 …); the site
+masks them per the content convention below. The archive holds 37 projects
+and the hub 9 results.
 
 **Figma images:** `download_assets` gives a node's original image as a
 `www.figma.com` URL; that host was added to the Default environment's
@@ -94,22 +104,29 @@ Every page except the resume follows a theme. The head script sets
 `localStorage.theme`, else the OS preference. Every themed page's nav has
 the switch (`[data-toggle-theme]`); the pick carries to every page.
 
-**Redesigned pages** use seven tokens, defined once in `site.css` from the
+**Redesigned pages** use these tokens, defined once in `site.css` from the
 Figma variables, light then dark:
 
 | token | light | dark | role |
 | --- | --- | --- | --- |
-| `--ink` | `#0a0a0a` | `#eceae5` | text, rules |
-| `--muted` | `#5e5d58` | `#9d9b95` | secondary text |
-| `--surface` | `#fff` | `#171a20` | cards; text on accent |
-| `--accent` | `#1b44fe` | `#7b93ff` | blue |
-| `--line` | `#d9d6ce` | `#2b2f37` | hairlines, borders |
-| `--paper` | `#f4f2ed` | `#0f1115` | page ground |
-| `--tint` | `#eef1ff` | `#131a30` | blue-tinted sections |
+| `--ink` | `#0f2233` | `#f4f7f9` | text, rules |
+| `--muted` | `#5a6875` | `#9db0bf` | secondary text |
+| `--surface` | `#fff` | `#112638` | cards |
+| `--accent` | `#1b80b6` | `#56b4e6` | clubschool blue |
+| `--accent-2` | `#ff750b` | `#ff8a2e` | clubschool orange (AX, main button) |
+| `--line` | `#dce2e7` | `#1f394e` | hairlines, borders |
+| `--paper` | `#faf9f5` | `#0b1a28` | page ground |
+| `--tint` | `#eaf3f9` | `#0f2638` | blue-tinted sections |
+| `--deep` | `#0b1a28` | `#112638` | the AX structure card |
 
-The whole page swaps; there are no per-section tones. Write colours only as
-`var(--token)`. Every `<section data-sec>` needs its own background (paper,
-tint or surface) — the check measures it.
+The page swaps as a whole. The main page has bands that keep one palette in
+both themes, as in the frames: `.on-deep` (navy: case panels 01/03, AX card),
+`.on-blue` (case panels 02/04, the marquee), and, at ≥1360 only, the blue
+`.figures__band`, the orange `.reach` and the deep `.foot--deep`. These
+redefine the tokens for their subtree in `site.css`, so markup still writes
+colours only as `var(--token)`. Those bands are never `<section data-sec>`
+themselves — every `<section data-sec>` needs its own paper/tint/surface
+background, and the check measures it.
 
 `npm run check` fails on a literal colour in a themed page's own styles, and
 loads each themed page in both themes, failing if any section ground is the
@@ -117,16 +134,22 @@ wrong tone.
 
 ## Visuals and how to maintain them
 
-- **Portrait** (`assets/portrait-800.webp`) — 800×533 WebP *with alpha*: the
-  dissolve fades to transparent, so the same file works on both grounds. Keep
-  the alpha if it is ever replaced.
-- **Suit photo** (`assets/portrait-suit-720.webp`, 720×962) — the full-length
-  photo in the contact section (`.about`), shown black-and-white by a CSS
-  `grayscale` filter, so the file itself stays in colour. Made from the
-  1463×1955 original kept in `79bd489`'s bundle. Section 04: cover → photo
-  + motto/bio/quote → contact (big mailto, LinkedIn, résumé).
-- **Hero schema** (`.schema`: 22년 delivery flow + AI agent row) is pure
-  HTML/CSS on the tokens.
+- **Notes board** — the "열정 노트" sticky notes are images from Figma, one per
+  arrangement and theme, drawn as a CSS background on `.board` (role="img",
+  the notes in its aria-label) so only the one in use downloads:
+  `notes-board-{light,dark}.webp` (1440 frame, 645px wide),
+  `notes-board-tablet-{light,dark}.webp` (834/1180), `notes-keywords-{light,dark}.webp`
+  (phone, AX/PI/UX cards). Re-export from the frames' "열정 노트 보드" /
+  "키워드" nodes at 2× if the notes change. The light board is also `og:image`.
+- **Suit photo** (`assets/portrait-cutout-560.webp`, 560×747) — the cut-out,
+  black-and-white photo in section 04 (`.about`), WebP *with alpha* fading at
+  the bottom, from the Figma node "슈트 사진" (`150:1287`). Keep the alpha.
+- **Illustrations** — `case-01…04.svg` (case card panels), `ax-structure.svg`
+  (AX card lines), `symbol-burst.svg` (contact band symbols): Figma vectors,
+  fixed colours, used as `<img>`. The nav symbol and the hero icons are inline
+  SVG on the tokens.
+- **Hero schema** (`.schema`, below 1360) and infographic (`.infog`, 1360+)
+  are HTML/CSS on the tokens.
 - **AX screenshots** — `assets/ax-*-1568.webp` and `-800.webp`, from Figma,
   served through `srcset`, lazy-loaded. Same 2.1:1 ratio everywhere
   (1568×744). `ax-pl-cost` is used twice: hub card 01 and screen 1 of ax-pl.

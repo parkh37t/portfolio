@@ -1,0 +1,11 @@
+<svg width="360" height="360" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g>
+<path d="M180 180V36" stroke-width="61.2" stroke-linecap="round" stroke="white"/>
+<path d="M180 180L317 135.5" stroke-width="61.2" stroke-linecap="round" stroke="white"/>
+<path d="M180 180L264.6 296.5" stroke-width="61.2" stroke-linecap="round" stroke="white"/>
+<path d="M180 180L95.4 296.5" stroke-width="61.2" stroke-linecap="round" stroke="white"/>
+<path d="M180 180L43 135.5" stroke-width="61.2" stroke-linecap="round" stroke="white"/>
+<path d="M180 217.8C200.876 217.8 217.8 200.876 217.8 180C217.8 159.124 200.876 142.2 180 142.2C159.124 142.2 142.2 159.124 142.2 180C142.2 200.876 159.124 217.8 180 217.8Z" fill="#FF750B"/>
+<path d="M180 196.2C188.947 196.2 196.2 188.947 196.2 180C196.2 171.053 188.947 163.8 180 163.8C171.053 163.8 163.8 171.053 163.8 180C163.8 188.947 171.053 196.2 180 196.2Z" fill="#0F2233"/>
+</g>
+</svg>
