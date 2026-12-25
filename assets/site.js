@@ -49,7 +49,8 @@
       var onResize = function () { if (kind() !== k) remove(); };
       addEventListener('resize', onResize, { passive: true });
 
-      // Start once the board image is there and the board is on screen; when
+      // Start once the board image is there and any of the board is on screen
+      // (a covered board peeking in at the bottom would read as a blank box); when
       // the last note is on, fade the layer out to the still image.
       var loaded = false, seen = false;
       var start = function () {
@@ -64,7 +65,7 @@
       if (url) img.src = url[1]; else loaded = true;
       var bio = new IntersectionObserver(function (entries) {
         if (entries[entries.length - 1].isIntersecting) { bio.disconnect(); seen = true; start(); }
-      }, { threshold: 0.2 });
+      });
       bio.observe(board);
     }
 

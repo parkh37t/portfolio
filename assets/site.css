@@ -735,6 +735,7 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
   .hero h1{font-size:5.4vw;line-height:1.24;text-align:center}
   .hero h1 br:nth-of-type(odd){display:none}
   .hero .flow__step{flex-direction:column;align-items:flex-start;gap:4px}
+  .hero .agents li{flex:1 1 auto}
   .hero .schema__note{padding-left:0;text-align:center}
   .hero__links{justify-content:center}
 }

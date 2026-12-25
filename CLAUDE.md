@@ -238,8 +238,8 @@ and push `main`, rather than pushing the scratch branch.
 
 Push to `main`; Pages redeploys in a minute or two.
 
-Browsers keep `assets/site.css` for ten minutes. When a style change has to show
-at once, bump the `?v=` on its link in the four pages.
+Browsers keep `assets/site.css` and `site.js` for ten minutes. When a change has to show
+at once, bump the `?v=` on their links in the four pages.
 
 **`parkh37t.github.io` is blocked by this sandbox's egress proxy**, so the live
 URL cannot be fetched from here — `npm run check` against the local server is
