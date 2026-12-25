@@ -160,12 +160,14 @@ wrong tone.
   script sets unless the visitor prefers reduced motion; the motion block is at
   the end of `site.css`). On load: headline rises, the 1440 infographic draws
   left → right into AX, down, along the agents' bus (agents light A5 → A1),
-  then an orange spark (`.infog__pulse`, CSS `offset-path`) keeps travelling
-  that path; below 1360 the schema steps/agents come in left to right. The
-  career band (`.marquee`, three copies of its text) scrolls endlessly. The
-  sticky notes are stuck on one by one and then sway: `site.js` lays a cut-out
-  of each note over `.board` (same `--notes` image, positioned in %, with a
-  patch of board ground under it). Note rectangles per arrangement (`desk`,
+  then an orange spark (`.infog__pulse`, CSS `offset-path`) travels that path
+  three times and stops, passing behind the node icons; below 1360 the schema
+  steps/agents come in left to right. The career band (`.marquee`, three copies
+  of its text) is the one thing that keeps moving, and it waits under the
+  pointer. The sticky notes are stuck on one by one, once: `site.js` lays a
+  cover and a cut-out of each note over `.board` (same `--notes` image,
+  positioned in %) when the board scrolls into view, then removes the layer so
+  the still image is what stays. Note rectangles per arrangement (`desk`,
   `tab`, `key`) are the `NOTES` table in `site.js`, taken from the Figma board
   frames — if a board image is re-exported with notes moved, update that table.
   Sections below the hero fade up on scroll (`.reveal`, IntersectionObserver).

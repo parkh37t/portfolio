@@ -787,8 +787,8 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
   html[data-theme="dark"] .board{--notes:url("notes-board-dark.webp")}
 
   /* the infographic, placed as drawn in the 700 × 262 frame */
-  .infog{position:relative;width:700px;height:262px}
-  .infog__nodes li{position:absolute;top:0;width:190px;margin-left:-95px;text-align:center}
+  .infog{position:relative;isolation:isolate;width:700px;height:262px}
+  .infog__nodes li{position:absolute;z-index:1;top:0;width:190px;margin-left:-95px;text-align:center}
   .infog__nodes li:nth-child(1){left:66px}
   .infog__nodes li:nth-child(2){left:256px}
   .infog__nodes li:nth-child(3){left:446px}
@@ -875,23 +875,27 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
  * sets unless the visitor asks for reduced motion — without it (or without
  * JS) the page is the still composition above. */
 
-/* sticky notes: site.js lays a cut-out of each note over the board image
- * (same image, positioned in %), with a patch of board ground under it, so
- * each note can be stuck on and then sway from its top edge. */
-.board__set{display:none;position:absolute;inset:0}
-.board__set--tab{display:block}
-.board__gap,.board__note{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%)}
-.board__gap{background:var(--surface)}
-.board__set--key .board__gap{background:var(--paper)}
-.board__note{background:var(--notes) no-repeat;
+/* sticky notes: site.js covers the board, sticks a cut-out of each note on it
+ * (same image, positioned in %) one by one, then takes the layer away, which
+ * leaves the still board image underneath. Nothing keeps moving afterwards. */
+.board__set{position:absolute;inset:0;transition:opacity .3s ease-out}
+.board__set.is-done{opacity:0}
+.board__cover{position:absolute;inset:.42% .62% .4%;border-radius:14px;background:var(--surface)}
+.board__set--key .board__cover{inset:0;border-radius:0;background:var(--paper)}
+.board__note{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);
+  background:var(--notes) no-repeat;
   background-size:calc(10000% / var(--w)) calc(10000% / var(--h));
   background-position:calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
   transform-origin:50% 4%;
-  animation:note-in .7s cubic-bezier(.2,.9,.3,1.25) var(--in) both, note-sway var(--dur) ease-in-out var(--sway) infinite alternate}
-@keyframes note-in{from{opacity:0;translate:0 -18px;scale:1.06}}
-@keyframes note-sway{from{rotate:calc(var(--a) * -1deg)}to{rotate:calc(var(--a) * 1deg)}}
-@media (max-width:719px){.board__set--tab{display:none}.board__set--key{display:block}}
-@media (min-width:1360px){.board__set--tab{display:none}.board__set--desk{display:block}}
+  animation:note-in .7s ease-out var(--in) both}
+.board__set:not(.is-on) .board__note{animation-play-state:paused}
+@keyframes note-in{
+  from{opacity:0;translate:0 -14px;rotate:calc(var(--a) * -3deg)}
+  45%{opacity:1}
+  65%{translate:0 0;rotate:calc(var(--a) * 1deg)}
+  to{translate:0 0;rotate:0deg}
+}
+@media print{.board__set{display:none}}
 
 /* headline and hero copy come up on load */
 @keyframes rise{from{opacity:0;translate:0 22px}}
@@ -900,11 +904,11 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
 .motion .hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) .1s both}
 .motion .hero__links{animation:rise .8s cubic-bezier(.2,.7,.2,1) .5s both}
 .motion .strip li{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.motion .strip li:nth-child(1){animation-delay:2.4s}
-.motion .strip li:nth-child(2){animation-delay:2.5s}
-.motion .strip li:nth-child(3){animation-delay:2.6s}
-.motion .strip li:nth-child(4){animation-delay:2.7s}
-.motion .strip li:nth-child(5){animation-delay:2.8s}
+.motion .strip li:nth-child(1){animation-delay:.8s}
+.motion .strip li:nth-child(2){animation-delay:.88s}
+.motion .strip li:nth-child(3){animation-delay:.96s}
+.motion .strip li:nth-child(4){animation-delay:1.04s}
+.motion .strip li:nth-child(5){animation-delay:1.12s}
 
 /* tablet / phone schema: steps then agents, left to right */
 .motion .schema .flow>li,.motion .schema .agents li{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
@@ -921,15 +925,15 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
 .motion .schema__note{animation:fade .8s ease-out 1.9s both}
 @keyframes draw-x{from{transform:scaleX(0)}}
 @keyframes draw-y{from{transform:scaleY(0)}}
-@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes pop{from{transform:scale(.7)}}
 
 .infog__pulse{display:none}
 @media (min-width:1360px){
   /* 1440 infographic: the career line draws left to right into AX, drops
-   * down, runs along the agents' bus and lights them, then a spark keeps
-   * travelling the same path. */
+   * down, runs along the agents' bus and lights them, then a spark
+   * travels the same path three times and stops. */
   .motion .infog__nodes li{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-  .motion .infog__dot{animation:pop .5s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:inherit}
+  .motion .infog__dot{animation:pop .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:inherit}
   .motion .infog__nodes li:nth-child(1){animation-delay:.3s}
   .motion .infog__nodes li:nth-child(2){animation-delay:.6s}
   .motion .infog__nodes li:nth-child(3){animation-delay:.9s}
@@ -945,20 +949,19 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
   .motion .infog__agents li:nth-child(2){animation-delay:2.2s}
   .motion .infog__agents li:nth-child(1){animation-delay:2.3s}
   .motion .infog__note{animation:fade .8s ease-out 2.5s both}
-  .motion .is-ax .infog__dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent-2);animation:ring 2.4s ease-out 2s infinite}
-  @keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
-  .motion .infog__pulse{display:block;position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent-2);
-    box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 25%,transparent),0 0 14px 2px color-mix(in srgb,var(--accent-2) 60%,transparent);
-    offset-path:path("M 66 92 H 636 V 150 H 64");offset-rotate:0deg;animation:spark 4.2s cubic-bezier(.45,0,.55,1) 2.8s infinite both}
+  .motion .infog__pulse{display:block;position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--accent-2);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 25%,transparent);
+    offset-path:path("M 66 92 H 636 V 150 H 64");offset-rotate:0deg;animation:spark 4.2s cubic-bezier(.45,0,.55,1) 2.8s 3 both}
   @keyframes spark{0%{offset-distance:0%;opacity:0}6%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
 
   /* the career band slides right to left, endlessly (three copies, one cycle
-   * is a third of the band less its padding) */
+   * is a third of the band less its padding); it waits under the pointer */
   .motion .marquee__band{animation:band 38s linear infinite}
+  .motion .marquee:hover .marquee__band{animation-play-state:paused}
   @keyframes band{from{transform:rotate(-3deg) translateX(0)}to{transform:rotate(-3deg) translateX(calc((-100% + 50px) / 3))}}
 }
 
 /* sections below the hero fade up as they scroll into view */
-.motion .reveal{opacity:0;translate:0 28px;transition:opacity .8s ease-out,translate .8s cubic-bezier(.2,.7,.2,1)}
+.motion .reveal{opacity:0;translate:0 18px;transition:opacity .6s ease-out,translate .6s cubic-bezier(.2,.7,.2,1)}
 .motion .reveal.is-in{opacity:1;translate:0 0}
 @media print{.motion .reveal{opacity:1;translate:none}}

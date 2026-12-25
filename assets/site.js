@@ -20,33 +20,52 @@
   // Main-page motion (only when the head script set html.motion, i.e. the
   // visitor has not asked for reduced motion).
   if (document.documentElement.classList.contains('motion')) {
-    // Sticky notes: one set of cut-outs per board arrangement (site.css shows
-    // the one its breakpoint uses). [x, y, w, h] in % of the board image,
-    // from the Figma "열정 노트 보드" / "키워드" frames.
+    // Sticky notes: cut-outs for the board arrangement this width uses (same
+    // breakpoints as site.css). [x, y, w, h] in % of the board image, from
+    // the Figma "열정 노트 보드" / "키워드" frames.
     var NOTES = {
       desk: [[1.5,1.28,31.93,10.6],[33.99,1.28,31.97,11.27],[66.47,1.28,31.82,10.7],[1.96,11.61,31.61,7.91],[66.78,11.94,31.55,9.9],[34.6,12.28,31.41,19.33],[2.42,19.72,31.58,12.12],[1.96,32.28,64.24,18.73],[66.32,22.28,31.71,8.15],[66.47,30.39,31.98,11.49],[66.63,41.61,31.8,8.38],[66.78,49.72,31.81,10.37],[2.27,50.72,31.7,10.8],[34.76,50.72,31.55,9.9],[66.17,60.06,31.41,9.67],[33.99,61.06,31.56,10.57],[1.81,61.72,31.7,10.8],[66.63,70.39,32,14.81],[34.45,72.06,32.19,15.04],[2.27,72.72,32.19,15.04],[67.09,85.17,31.98,14.26],[33.83,86.83,31.74,12.36],[1.65,87.5,31.57,11.46]],
       tab: [[1.28,1.37,32.01,9.16],[33.89,1.37,32.03,9.64],[66.51,1.37,32.03,11.62],[1.68,10.1,31.85,8.59],[34.3,10.57,31.92,21.32],[66.91,12.84,31.67,13.74],[2.09,18.82,31.82,13.08],[1.68,32.32,64.59,20.3],[66.38,27.3,31.93,8.88],[66.51,36.02,32.05,9.88],[66.64,45.46,32.01,9.16],[1.82,52.15,31.93,8.88],[34.43,52.15,31.86,9.06],[67.05,54.18,31.76,8.3],[1.28,60.87,31.67,10.39],[33.89,61.35,31.8,11.4],[66.51,62.9,31.92,11.69],[1.68,71.98,32.1,13.65],[34.3,73.18,32.24,13.94],[66.91,74.73,32.35,16.33],[2.09,85.48,32.11,14.01],[33.76,86.68,31.94,12.53],[66.38,90.62,31.76,8.3]],
       key: [[1.69,1.31,96.63,60.12],[1.69,64.15,47.47,33.19],[50.84,64.15,47.47,34.54]]
     };
     var board = document.querySelector('.board');
-    if (board) {
-      Object.keys(NOTES).forEach(function (k) {
-        var set = document.createElement('div');
-        set.className = 'board__set board__set--' + k;
-        set.setAttribute('aria-hidden', 'true');
-        var gaps = '', notes = '';
-        NOTES[k].forEach(function (r, i) {
-          var pos = '--x:' + r[0] + ';--y:' + r[1] + ';--w:' + r[2] + ';--h:' + r[3] + ';';
-          // big keyword notes sway less; each note has its own tempo
-          var a = (r[2] > 50 ? 0.35 : 0.6 + ((i * 37) % 7) / 10) * (i % 2 ? 1 : -1);
-          gaps += '<span class="board__gap" style="' + pos + '"></span>';
-          notes += '<span class="board__note" style="' + pos + '--a:' + a.toFixed(2) +
-            ';--dur:' + (2.6 + ((i * 53) % 17) / 10).toFixed(1) + 's;--in:' + (0.4 + i * 0.07).toFixed(2) +
-            's;--sway:' + (-((i * 29) % 23) / 10).toFixed(1) + 's"></span>';
-        });
-        set.innerHTML = gaps + notes;
-        board.appendChild(set);
-      });
+    if (board && 'IntersectionObserver' in window) {
+      var kind = function () {
+        return matchMedia('(min-width:1360px)').matches ? 'desk' : matchMedia('(max-width:719px)').matches ? 'key' : 'tab';
+      };
+      var k = kind();
+      var set = document.createElement('div');
+      set.className = 'board__set board__set--' + k;
+      set.setAttribute('aria-hidden', 'true');
+      set.innerHTML = '<span class="board__cover"></span>' + NOTES[k].map(function (r, i) {
+        // each note lands with its own small tilt; the big keyword notes tilt less
+        var a = (r[2] > 50 ? 0.35 : 0.6 + ((i * 37) % 7) / 10) * (i % 2 ? 1 : -1);
+        return '<span class="board__note" style="--x:' + r[0] + ';--y:' + r[1] + ';--w:' + r[2] + ';--h:' + r[3] +
+          ';--a:' + a.toFixed(2) + ';--in:' + (0.1 + i * 0.05).toFixed(2) + 's"></span>';
+      }).join('');
+      board.appendChild(set);
+
+      var remove = function () { set.remove(); removeEventListener('resize', onResize); };
+      var onResize = function () { if (kind() !== k) remove(); };
+      addEventListener('resize', onResize, { passive: true });
+
+      // Start once the board image is there and the board is on screen; when
+      // the last note is on, fade the layer out to the still image.
+      var loaded = false, seen = false;
+      var start = function () {
+        if (!loaded || !seen) return;
+        set.classList.add('is-on');
+        setTimeout(function () { set.classList.add('is-done'); }, NOTES[k].length * 50 + 850);
+        setTimeout(remove, NOTES[k].length * 50 + 1250);
+      };
+      var url = /url\("?([^")]+)"?\)/.exec(getComputedStyle(board).backgroundImage);
+      var img = new Image();
+      img.onload = img.onerror = function () { loaded = true; start(); };
+      if (url) img.src = url[1]; else loaded = true;
+      var bio = new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) { bio.disconnect(); seen = true; start(); }
+      }, { threshold: 0.2 });
+      bio.observe(board);
     }
 
     // Fade sections up as they come into view.
