@@ -156,6 +156,19 @@ wrong tone.
   (1568×744). `ax-pl-cost` is used twice: hub card 01 and screen 1 of ax-pl.
 - **Favicon** — `favicon-64.png` / `apple-touch-icon-180.png`, the blue "c"
   and orange "s" cut from the clubschool wordmark, linked from every page.
+- **Motion** (main page only, under `html.motion`, which index.html's head
+  script sets unless the visitor prefers reduced motion; the motion block is at
+  the end of `site.css`). On load: headline rises, the 1440 infographic draws
+  left → right into AX, down, along the agents' bus (agents light A5 → A1),
+  then an orange spark (`.infog__pulse`, CSS `offset-path`) keeps travelling
+  that path; below 1360 the schema steps/agents come in left to right. The
+  career band (`.marquee`, three copies of its text) scrolls endlessly. The
+  sticky notes are stuck on one by one and then sway: `site.js` lays a cut-out
+  of each note over `.board` (same `--notes` image, positioned in %, with a
+  patch of board ground under it). Note rectangles per arrangement (`desk`,
+  `tab`, `key`) are the `NOTES` table in `site.js`, taken from the Figma board
+  frames — if a board image is re-exported with notes moved, update that table.
+  Sections below the hero fade up on scroll (`.reveal`, IntersectionObserver).
 - **Back to top** — `assets/site.js` injects `button.totop` (styled in
   `site.css`) into every page that loads it: it appears after ~¾ of a screen
   of scrolling, smooth-scrolls home (instant under reduced motion), then puts
