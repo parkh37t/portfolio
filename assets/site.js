@@ -69,6 +69,19 @@
       bio.observe(board);
     }
 
+    // The spark on the step line (tablet widths, see site.css): the first run
+    // waits until the steps have come up, later runs start at once.
+    var steps = document.querySelector('.schema .flow');
+    if (steps && 'IntersectionObserver' in window) {
+      var ran = false;
+      new IntersectionObserver(function (entries) {
+        var on = entries[entries.length - 1].isIntersecting;
+        if (on) steps.style.setProperty('--wait', ran ? '.3s' : '1.8s');
+        steps.classList.toggle('is-run', on);
+        if (on) ran = true;
+      }, { threshold: 0.6 }).observe(steps);
+    }
+
     // Fade sections up as they come into view.
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {

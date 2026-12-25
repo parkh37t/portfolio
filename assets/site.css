@@ -245,9 +245,9 @@ html[data-theme="dark"] .theme .switch::after{transform:translateX(16px)}
 .contact{padding-top:24px;border-top:1px solid var(--ink)}
 .contact__body{display:flex;flex-direction:column;align-items:center;gap:32px}
 .contact h3{font-size:44px;font-weight:500;line-height:58px;letter-spacing:-.04em;text-align:center}
-.mail{font-family:var(--num);font-weight:300;font-size:64px;line-height:72px;color:var(--accent);white-space:nowrap}
-.mail span{font-family:var(--sans);font-size:48px}
-.mail:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+/* the address stays well under the heading above it at every width */
+.mail{padding:6px 0;font-family:var(--num);font-weight:500;font-size:28px;line-height:1.3;letter-spacing:-.015em;color:var(--accent);white-space:nowrap}
+.mail span{margin-left:.1em;font-weight:400}
 .contact__links{display:flex;align-items:baseline;gap:40px;letter-spacing:-.01em;white-space:nowrap}
 .contact__links a{font-size:16px;font-weight:500;line-height:1.2}
 
@@ -390,8 +390,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
   .career h3{font-size:22px;line-height:30px}
   .about__photo{width:240px}
   .motto{font-size:46px;line-height:54px}
-  .mail{font-size:50px}
-  .mail span{font-size:50px}
+  .mail{font-size:25px}
   .contact h3{font-size:38px;line-height:50px}
 
   .pagehead h1{font-size:60px;line-height:72px}
@@ -533,8 +532,7 @@ table.ledger{width:100%;border-collapse:collapse;table-layout:fixed}
   .contact{margin-top:24px;border-top:0;padding-top:24px}
   .contact__body{gap:0}
   .contact h3{margin-bottom:20px;font-size:22px;line-height:32px;letter-spacing:-.03em}
-  .mail{font-family:var(--num);font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
-  .mail span{font-family:var(--num);font-size:24px}
+  .mail{font-size:18px}
   .contact__links{flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:18px}
   .contact__links a{font-size:14px}
 
@@ -712,7 +710,8 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
 .reach{position:relative;overflow:hidden;padding:0 var(--edge) 96px}
 .reach__sym{display:none}
 .reach__in{position:relative;max-width:var(--col);margin-inline:auto;padding-top:24px;border-top:1px solid var(--ink)}
-.reach .mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.mail{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.mail:hover{text-decoration-thickness:2px}
 
 /* AX structure card (1440 only) */
 .axmap{display:none}
@@ -884,8 +883,6 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
   .reach__sym--l{left:-176px;top:316px;width:360px;transform:rotate(8deg)}
   .reach__sym--r{right:-235px;top:-160px;width:520px;transform:rotate(-14deg)}
   .reach__in{border-top:0}
-  .reach .mail{font-family:var(--round);font-weight:700;font-size:76px;line-height:72px;letter-spacing:-.03em;color:var(--ink)}
-  .reach .mail span{font-family:var(--round);font-size:76px}
 
   .foot--deep{--muted:#9db0bf; --line:#1f394e; --paper:#0b1a28; padding-bottom:40px;background:var(--paper)}
   .foot--deep .foot__in{border-top-color:var(--line)}
@@ -950,6 +947,18 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
 @keyframes draw-x{from{transform:scaleX(0)}}
 @keyframes draw-y{from{transform:scaleY(0)}}
 @keyframes pop{from{transform:scale(.7)}}
+
+/* tablet, unfolded foldables: the spark of the 1440 infographic runs along the
+ * step line, first dot to the AX dot (each step is a quarter of the line),
+ * three times. site.js sets .is-run while the line is on screen, so it plays
+ * again when the visitor scrolls back up. */
+@media (min-width:720px) and (max-width:1359px){
+  .motion .schema .flow{position:relative}
+  .motion .schema .flow.is-run::after{content:"";position:absolute;left:0;top:-.5px;width:10px;height:10px;margin-left:-.5px;border-radius:50%;background:var(--accent-2);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 25%,transparent);pointer-events:none;
+    animation:spark-x 3.4s cubic-bezier(.45,0,.55,1) var(--wait,.3s) 3 both}
+  @keyframes spark-x{0%{left:0;opacity:0}8%{opacity:1}86%{opacity:1}94%{left:75%;opacity:1}100%{left:75%;opacity:0}}
+}
 
 .infog__pulse{display:none}
 @media (min-width:1360px){

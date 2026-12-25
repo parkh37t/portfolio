@@ -165,7 +165,9 @@ wrong tone.
   left → right into AX, down, along the agents' bus (agents light A5 → A1),
   then an orange spark (`.infog__pulse`, CSS `offset-path`) travels that path
   three times and stops, passing behind the node icons; below 1360 the schema
-  steps/agents come in left to right. The career band (`.marquee`, three copies
+  steps/agents come in left to right. From 720 to 1359 the same spark runs along
+  the step line to AX three times, and again whenever the line scrolls back
+  into view (`.is-run`, set by `site.js`). The career band (`.marquee`, three copies
   of its text) is the one thing that keeps moving, and it waits under the
   pointer. The sticky notes are stuck on one by one, once: `site.js` lays a
   cover and a cut-out of each note over `.board` (same `--notes` image,
