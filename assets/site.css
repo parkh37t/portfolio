@@ -727,6 +727,29 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
   .case__art{flex-basis:240px}
   .case h3{font-size:26px;line-height:36px}
 }
+/* tablet band, unfolded foldables included (Galaxy Z Fold: about 750 upright,
+ * 832 on its side): the headline takes two centred lines across the column
+ * instead of four on the left, and the step numbers stand above the names so
+ * neighbours cannot touch */
+@media (min-width:720px) and (max-width:1179px){
+  .hero h1{font-size:5.4vw;line-height:1.24;text-align:center}
+  .hero h1 br:nth-of-type(odd){display:none}
+  .hero .flow__step{flex-direction:column;align-items:flex-start;gap:4px}
+  .hero .schema__note{padding-left:0;text-align:center}
+  .hero__links{justify-content:center}
+}
+/* its narrow end: side-by-side columns get too thin here and leave a hole
+ * beside them, so the wide item takes the full column */
+@media (min-width:720px) and (max-width:899px){
+  .career{grid-template-columns:130px minmax(0,1fr);row-gap:8px}
+  .career__what{grid-column:2}
+  .result{grid-template-columns:minmax(0,1fr)}
+  .result__side:not(.result__side--map){order:-1}
+  .result__side--map{margin-top:10px}
+  .built .flow>li{padding-right:10px}
+  .built .flow>li::before{margin-right:-10px}
+  .built .flow__what{font-size:13px}
+}
 @media (max-width:719px){
   .brand__sym{display:none}
   .hero{padding-bottom:56px}

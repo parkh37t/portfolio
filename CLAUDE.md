@@ -68,7 +68,10 @@ rule, the dark AX structure card (`.axmap`), case cards (`.case`), the orange
 contact band (`.reach`) and the deep footer. Below 1360 the main page follows
 the 1180/834 frames (`.schema` instead of the infographic, tablet board below
 the buttons); on phones the board becomes the AX/PI/UX keyword cards and the
-career strip a list. The theme toggle is one switch (`[data-toggle-theme]`,
+career strip a list. Between 720 and 1179 the
+headline is two centred lines; between 720 and 899 (an unfolded Galaxy Z
+Fold is about 750 upright, 832 on its side) the career rows and the ax.html
+results stack so no column leaves a hole beside it. The theme toggle is one switch (`[data-toggle-theme]`,
 `role="switch"`).
 
 The Figma copy shows client names unmasked (IBK기업은행, 와일리 …); the site
