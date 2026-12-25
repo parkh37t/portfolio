@@ -195,7 +195,7 @@ html[data-theme="dark"] .theme .switch::after{transform:translateX(16px)}
 .duo b{font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.03em}
 .duo p{font-size:14px;line-height:1.2;letter-spacing:-.01em;color:var(--muted)}
 .duo small{font-family:var(--mono);font-size:11px;line-height:1.3;color:var(--muted)}
-.way__note{font-size:15px;line-height:26px;letter-spacing:-.01em;color:var(--muted);text-align:center}
+.way__note{text-wrap:balance;font-size:15px;line-height:26px;letter-spacing:-.01em;color:var(--muted);text-align:center}
 
 .others{border-top:1px solid var(--line)}
 .others li{display:flex;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
