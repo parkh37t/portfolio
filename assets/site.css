@@ -247,7 +247,7 @@ html[data-theme="dark"] .theme .switch::after{transform:translateX(16px)}
 .contact h3{font-size:44px;font-weight:500;line-height:58px;letter-spacing:-.04em;text-align:center}
 /* the address stays well under the heading above it at every width */
 .mail{padding:6px 0;font-family:var(--num);font-weight:500;font-size:28px;line-height:1.3;letter-spacing:-.015em;color:var(--accent);white-space:nowrap}
-.mail span{margin-left:.1em;font-weight:400}
+.mail span{font-weight:400}
 .contact__links{display:flex;align-items:baseline;gap:40px;letter-spacing:-.01em;white-space:nowrap}
 .contact__links a{font-size:16px;font-weight:500;line-height:1.2}
 
