@@ -126,6 +126,10 @@ html[data-theme="dark"] .theme .switch::after{transform:translateX(16px)}
 /* screenshot figures */
 .shot{border:1px solid var(--line);background:var(--surface);overflow:hidden}
 .shot img{width:100%;height:auto;aspect-ratio:1568/744;object-fit:cover}
+/* the office keeps its whole width everywhere: the rooms on it are marked in % */
+.shot--office{position:relative}
+.shot--office img{display:block;aspect-ratio:1568/744!important}
+.office,.axmap__pulse{display:none}
 .cap{margin-top:32px;font-family:var(--mono);font-size:11px;line-height:1.3;letter-spacing:.02em;color:var(--muted);text-align:center;white-space:pre-wrap}
 
 /* a timeline: dot + rule per step, the last step in accent */
@@ -870,7 +874,7 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
   .axmap li:nth-child(2){left:823px;top:167px}
   .axmap li:nth-child(3){left:768px;top:335px}
   .axmap li:nth-child(4){right:340px;top:335px;flex-direction:row-reverse}
-  .axmap li:nth-child(5){right:428px;top:157px;flex-direction:row-reverse;text-align:right}
+  .axmap li:nth-child(5){right:398px;top:157px;flex-direction:row-reverse;text-align:right}
   .axmap__core{position:absolute;left:690px;top:215px;transform:translateX(-50%);font-size:15px;font-weight:500;line-height:1.2;white-space:nowrap}
 
   .case{min-height:459px}
@@ -998,3 +1002,71 @@ html[data-theme="dark"] .board{--notes:url("notes-board-tablet-dark.webp")}
 .motion .reveal{opacity:0;translate:0 18px;transition:opacity .6s ease-out,translate .6s cubic-bezier(.2,.7,.2,1)}
 .motion .reveal.is-in{opacity:1;translate:0 0}
 @media print{.motion .reveal{opacity:1;translate:none}}
+
+/* 01 — AX. site.js sets .is-run on each block while it is in the middle of the
+ * screen, so an effect runs three times when the visitor gets there and again
+ * when they come back. All of it lies on top of finished content. */
+.motion #ax .others li,.motion #ax .duo{position:relative}
+
+/* task rows: an orange rule is drawn under 01, 02, 03 in turn */
+.motion #ax .others.is-run li::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent-2);
+  transform-origin:0 50%;pointer-events:none;animation:row-line 5.4s ease-out var(--at,.4s) 3 both}
+.motion #ax .others.is-run .others__no{animation:row-no 5.4s ease-out var(--at,.4s) 3}
+.motion #ax .others li:nth-child(2){--at:1.8s}
+.motion #ax .others li:nth-child(3){--at:3.2s}
+@keyframes row-line{0%{transform:scaleX(0);opacity:1}20%{transform:scaleX(1);opacity:1}32%,100%{transform:scaleX(1);opacity:0}}
+@keyframes row-no{0%,34%,100%{color:var(--ink)}5%,24%{color:var(--accent-2)}}
+
+/* AI agent → person: the spark stops at the line between them for the
+ * automatic check, then goes on to the person's approval */
+.motion #ax .duo.is-run::before{content:"";position:absolute;z-index:1;left:0;top:-4.5px;width:10px;height:10px;border-radius:50%;background:var(--accent-2);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 25%,transparent);pointer-events:none;animation:duo-spark 5.4s ease-in-out .4s 3 both}
+.motion #ax .duo.is-run small{animation:duo-check 5.4s linear .4s 3}
+.motion #ax .duo.is-run>div+div small{animation-name:duo-ok}
+@keyframes duo-spark{0%{left:0;opacity:0}6%{left:0;opacity:1}36%,54%{left:calc(50% - 5px)}84%{left:calc(100% - 10px);opacity:1}94%{left:calc(100% - 10px);opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+@keyframes duo-check{0%,34%,64%,100%{color:var(--muted)}38%,56%{color:var(--accent-2)}}
+@keyframes duo-ok{0%,82%,100%{color:var(--muted)}86%,95%{color:var(--accent-2)}}
+
+/* AX office: work goes along the corridor from sales to planning to design to
+ * the approval room, and the room it reaches lights up. Positions are % of the
+ * 1568×744 screenshot. */
+.motion .office{display:block;position:absolute;inset:0;pointer-events:none}
+.motion .office i{position:absolute;top:9.5%;height:33.2%;left:.9%;width:22.7%;border:3px solid var(--accent-2);border-radius:8px;
+  background:color-mix(in srgb,var(--accent-2) 10%,transparent);opacity:0}
+.motion .office i:nth-child(2){left:25.05%}
+.motion .office i:nth-child(3){left:49.25%}
+.motion .office i:nth-child(4){left:77.35%;width:21.9%}
+.motion .office b{position:absolute;top:48.3%;left:12.2%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent-2);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--accent-2) 28%,transparent);opacity:0}
+.motion .is-run .office b{animation:office-go 8s ease-in-out .5s 3 both}
+.motion .is-run .office i{animation:office-1 8s linear .5s 3 both}
+.motion .is-run .office i:nth-child(2){animation-name:office-2}
+.motion .is-run .office i:nth-child(3){animation-name:office-3}
+.motion .is-run .office i:nth-child(4){animation-name:office-4}
+@keyframes office-go{0%{left:12.2%;opacity:0}4%{opacity:1}16%{left:12.2%}26%,38%{left:36.3%}48%,60%{left:60.5%}72%{left:88.2%}94%{left:88.2%;opacity:1}100%{left:88.2%;opacity:0}}
+@keyframes office-1{0%,18%,100%{opacity:0}4%,14%{opacity:1}}
+@keyframes office-2{0%,24%,40%,100%{opacity:0}28%,36%{opacity:1}}
+@keyframes office-3{0%,46%,62%,100%{opacity:0}50%,58%{opacity:1}}
+@keyframes office-4{0%,70%,100%{opacity:0}74%,93%{opacity:1}}
+@media (max-width:719px){
+  .motion .office i{border-width:2px;border-radius:4px}
+  .motion .office b{width:8px;height:8px;margin:-4px 0 0 -4px;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-2) 28%,transparent)}
+}
+
+/* 1440 structure card: the spark goes round the ring, A1 to A5, and each
+ * agent's name lights as it passes (one agent every 1.8s) */
+@media (min-width:1360px){
+  .motion .axmap.is-run .axmap__pulse{display:block;position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--accent-2);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-2) 25%,transparent);offset-rotate:0deg;
+    offset-path:path("M 690 76 A 150 150 0 0 1 690 376 A 150 150 0 0 1 690 76");animation:ring 9s linear .6s 3 both}
+  .motion .axmap.is-run li{animation:ring-name 9s linear var(--at,.6s) 3}
+  .motion .axmap.is-run li span{animation:ring-no 9s linear var(--at,.6s) 3}
+  .motion .axmap li:nth-child(2){--at:2.4s}
+  .motion .axmap li:nth-child(3){--at:4.2s}
+  .motion .axmap li:nth-child(4){--at:6s}
+  .motion .axmap li:nth-child(5){--at:7.8s}
+  @keyframes ring{from{offset-distance:0%}to{offset-distance:100%}}
+  @keyframes ring-name{0%,12%{color:var(--accent-2)}20%,100%{color:var(--ink)}}
+  @keyframes ring-no{0%,12%{color:var(--accent-2)}20%,100%{color:var(--accent)}}
+}
+@media print{.motion .office{display:none}}

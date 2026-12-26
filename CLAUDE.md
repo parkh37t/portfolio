@@ -176,6 +176,11 @@ wrong tone.
   `tab`, `key`) are the `NOTES` table in `site.js`, taken from the Figma board
   frames — if a board image is re-exported with notes moved, update that table.
   Sections below the hero fade up on scroll (`.reveal`, IntersectionObserver).
+- **Motion in 01** (end of `site.css`): `site.js` toggles `.is-run` on `.axmap`,
+  `.others`, `.duo` and `.shot--office` while they are mid-screen; each effect
+  runs three times. Room frames on the office picture are % of its 1568×744
+  frame, so a new `clubschool-office-*.webp` needs the same crop. That picture
+  shows only the rooms: never the chat pane, session names or PC paths.
 - **Back to top** — `assets/site.js` injects `button.totop` (styled in
   `site.css`) into every page that loads it: it appears after ~¾ of a screen
   of scrolling, smooth-scrolls home (instant under reduced motion), then puts

@@ -82,6 +82,14 @@
       }, { threshold: 0.6 }).observe(steps);
     }
 
+    // Section 01: the effects run while a block is in the middle of the screen.
+    if ('IntersectionObserver' in window) {
+      var play = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('is-run', e.isIntersecting); });
+      }, { rootMargin: '-22% 0px -22% 0px' });
+      document.querySelectorAll('#ax .axmap, #ax .others, #ax .duo, #ax .shot--office').forEach(function (el) { play.observe(el); });
+    }
+
     // Fade sections up as they come into view.
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -89,7 +97,7 @@
           if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
         });
       }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.home main .sec__head, .home .stats > *, .home .axmap, .home .case, .home .career, .home .about, .home .reach__in')
+      document.querySelectorAll('.home main .sec__head, .home .stats > *, .home .axmap, #ax .others li, #ax .way__title, #ax .duo, #ax figure, #ax .feature, .home .case, .home .career, .home .about, .home .reach__in')
         .forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
     }
   }
